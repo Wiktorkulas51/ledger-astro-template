@@ -1,0 +1,50 @@
+{
+  "title": "Four services, one accountant per client",
+  "description": "Choose the service that matches your form of business. Each one starts with a short call and a fixed monthly price.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Sole trader accounting",
+      "description": "KPiR, tax returns, ZUS and VAT for one-person businesses.",
+      "href": "/services/sole-trader-accounting/",
+      "image": {
+        "src": "/images/demo/office-1.webp",
+        "alt": "Office with a window onto the street",
+        "placeholder": "Office with a window onto the street."
+      }
+    },
+    {
+      "title": "Company accounting",
+      "description": "Full bookkeeping, balance sheet, CIT and JPK for limited companies.",
+      "href": "/services/company-accounting/",
+      "image": {
+        "src": "/images/demo/detail-binders.webp",
+        "alt": "Binders on a shelf",
+        "placeholder": "Binders on a shelf."
+      }
+    },
+    {
+      "title": "Payroll and HR",
+      "description": "Contracts, payslips, ZUS and PIT-4R for your employees.",
+      "href": "/services/payroll/",
+      "image": {
+        "src": "/images/demo/detail-documents.webp",
+        "alt": "Documents on a desk",
+        "placeholder": "Documents on a desk."
+      }
+    },
+    {
+      "title": "Tax advice and audits",
+      "description": "Help with tax office letters, inspections and tax questions.",
+      "href": "/contact/",
+      "image": {
+        "src": "/images/demo/advisory-desk.webp",
+        "alt": "Desk with a laptop and binders",
+        "placeholder": "Desk with a laptop and binders."
+      }
+    }
+  ]
+}

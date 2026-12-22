@@ -1,0 +1,70 @@
+{
+  "title": "Dla kogo prowadzimy księgi",
+  "description": "Cztery rodzaje klientów, cztery różne zestawy dokumentów. Wybierz swój i zobacz, co jest w zakresie.",
+  "tabs": [
+    {
+      "label": "JDG",
+      "situation": "Prowadzisz jednoosobową działalność. Znasz swoją pracę, ale przepisy i terminy podatkowe wydają się pułapką.",
+      "scope": [
+        "Ewidencja KPiR albo ryczałt",
+        "Zeznanie podatkowe i zaliczki",
+        "Składki ZUS i deklaracja DRA",
+        "VAT i JPK_V7M, jeśli jesteś czynnym podatnikiem VAT",
+        "Miesięczny raport przychodów i kosztów"
+      ],
+      "documents": "10 do 30 dokumentów miesięcznie",
+      "link": {
+        "label": "Księgowość JDG",
+        "href": "/services/sole-trader-accounting/"
+      }
+    },
+    {
+      "label": "Spółki z o.o.",
+      "situation": "Twoja spółka potrzebuje księgi, bilansu i zeznania CIT, a właściciel chce widzieć prawdziwe liczby co miesiąc.",
+      "scope": [
+        "Pełna księgowość i miesięczne zamknięcie",
+        "Zeznania CIT i zaliczki",
+        "Deklaracje JPK i VAT",
+        "Bilans, rachunek zysków i strat oraz informacja dodatkowa",
+        "Uchwały wspólników i zgłoszenia do rejestrów"
+      ],
+      "documents": "40 do 150 dokumentów miesięcznie",
+      "link": {
+        "label": "Pełna księgowość spółek",
+        "href": "/services/company-accounting/"
+      }
+    },
+    {
+      "label": "E-commerce",
+      "situation": "Wypłaty z marketplace'ów, zwroty i sprzedaż zagraniczna to setki drobnych transakcji, które trzeba co tydzień dopasować.",
+      "scope": [
+        "Dopasowanie wypłat do faktur",
+        "VAT od sprzedaży unijnej i z marketplace'ów",
+        "Zwroty i reklamacje w księdze",
+        "Miesięczne zamknięcie dla każdego kanału sprzedaży",
+        "Kadry i płace dla małego zespołu, jeśli go masz"
+      ],
+      "documents": "120 do 400 dokumentów miesięcznie",
+      "link": {
+        "label": "Pełna księgowość spółek",
+        "href": "/services/company-accounting/"
+      }
+    },
+    {
+      "label": "Branża medyczna",
+      "situation": "Klinika albo gabinet ma ścisłe zasady dla faktur, płac i terminów, a brakuje czasu na papierologię.",
+      "scope": [
+        "Faktury dla pacjentów i płatników",
+        "Płace personelu medycznego",
+        "ZUS i PIT-4R dla pracowników",
+        "Miesięczne deklaracje VAT i JPK",
+        "Wsparcie podczas kontroli podatkowej"
+      ],
+      "documents": "60 do 120 dokumentów miesięcznie",
+      "link": {
+        "label": "Pełna księgowość spółek",
+        "href": "/services/company-accounting/"
+      }
+    }
+  ]
+}

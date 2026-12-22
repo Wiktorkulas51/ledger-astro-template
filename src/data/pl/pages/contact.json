@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Kontakt",
+    "description": "Kontakt z Ledger Biuro Rachunkowe w Bydgoszczy. Telefon, e-mail, adres i wycena w ciągu 24 godzin."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Wejście do biura Ledger w Bydgoszczy"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z nami bezpośrednio",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Wycena w ciągu 24 godzin.",
+  "lead": "Napisz, jaka jest Twoja forma działalności i ile dokumentów miesięcznie przetwarzasz. Dostaniesz stałą cenę miesięczną.",
+  "sections": [
+    {
+      "heading": "Co warto podać",
+      "body": "Formę działalności, liczbę dokumentów w miesiącu i to, czy zmieniasz biuro."
+    },
+    {
+      "heading": "Co dzieje się dalej",
+      "body": "Odzywamy się krótkim telefonem albo podajemy termin spotkania w biurze."
+    }
+  ]
+}

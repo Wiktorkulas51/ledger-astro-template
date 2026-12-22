@@ -1,0 +1,321 @@
+---
+// Formularz wyceny. Bez checkboxa zgody: nad przyciskiem stoi informacja, że wysłanie oznacza zgodę
+// i zapoznanie się z polityką prywatności. Bez adresu odbiorcy waliduje lokalnie i mówi wprost,
+// że niczego nie wysłał.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'lg-form' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages: m, contactSection } = getContent(locale);
+const id = (name: string) => `${idPrefix}-${name}`;
+const consent = contactSection.consent;
+---
+
+{/* data-astro-reload: otherwise ClientRouter POSTs the form before the validation handler can prevent it. */}
+<form
+  class="lg-form"
+  method="post"
+  action={m.endpoint || undefined}
+  novalidate
+  data-astro-reload
+  data-lg-form
+  data-endpoint={m.endpoint ?? ''}
+  data-msg-sending={m.submittingLabel}
+  data-msg-success={m.successMessage}
+  data-msg-error={m.errorMessage}
+  data-msg-network={m.networkError}
+  data-msg-demo={m.demoMessage ?? m.successMessage}
+  data-msg-required={t('ledger.formRequired')}
+  data-msg-email={t('ledger.formEmail')}
+>
+  <div class="lg-form__grid">
+    {m.defaultFields.map((field) => (
+      <div class:list={['lg-form__field', (field.type === 'textarea') && 'lg-form__field--wide']}>
+        <label for={id(field.name)}>
+          {field.label}
+          {field.required ? <span class="lg-form__req" aria-hidden="true">*</span> : <span class="lg-form__opt">{t('ledger.formOptional')}</span>}
+        </label>
+        {field.type === 'textarea' ? (
+          <textarea id={id(field.name)} name={field.name} rows={field.rows ?? 4} placeholder={field.placeholder} required={field.required}></textarea>
+        ) : field.type === 'select' ? (
+          <div class="lg-form__select">
+            <select id={id(field.name)} name={field.name} required={field.required}>
+              <option value="" disabled selected>{field.placeholder}</option>
+              {(field.options ?? []).map((option) => <option value={option}>{option}</option>)}
+            </select>
+            <LedgerIcon name="arrow-down" />
+          </div>
+        ) : (
+          <input
+            id={id(field.name)}
+            name={field.name}
+            type={field.type as 'text' | 'email' | 'tel'}
+            placeholder={field.placeholder}
+            autocomplete={field.autoComplete}
+            required={field.required}
+          />
+        )}
+        <p class="lg-form__error" data-error-for={field.name}></p>
+      </div>
+    ))}
+  </div>
+
+  <p class="lg-form__privacy">
+    {consent.before} <a href={consent.href}>{consent.linkLabel}</a>{consent.after}
+  </p>
+
+  <div class="lg-form__footer">
+    <button type="submit" class="lg-btn" data-form-submit>
+      <span>{m.submitLabel}</span>
+      <span class="lg-btn__dot"><LedgerIcon name="arrow" /></span>
+    </button>
+    <p class="lg-form__status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+</form>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+  const validate = (form: HTMLFormElement) => {
+    let firstInvalid: Field | null = null;
+    form.querySelectorAll<Field>('[required]').forEach((field) => {
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      const valid = field.checkValidity() && field.value.trim() !== '';
+      field.setAttribute('aria-invalid', String(!valid));
+      // Messages come from the page translations; the browser's own text follows the browser language, not the page.
+      const message = field.value.trim() === '' ? form.dataset.msgRequired : field.type === 'email' ? form.dataset.msgEmail : field.validationMessage;
+      if (error) error.textContent = valid ? '' : (message ?? field.validationMessage);
+      if (!valid && !firstInvalid) firstInvalid = field;
+    });
+    (firstInvalid as Field | null)?.focus();
+    return !firstInvalid;
+  };
+
+  document.addEventListener('submit', async (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-lg-form]');
+    if (!form) return;
+    event.preventDefault();
+    if (!validate(form)) return;
+
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus(form.dataset.msgDemo ?? '', 'info');
+      return;
+    }
+
+    submit?.setAttribute('disabled', '');
+    setStatus(form.dataset.msgSending ?? '', 'info');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus(form.dataset.msgSuccess ?? '', 'success');
+    } catch (error) {
+      setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+    } finally {
+      submit?.removeAttribute('disabled');
+    }
+  });
+
+  // Pole czyści błąd, gdy użytkownik je poprawi.
+  const clear = (event: Event) => {
+    const field = event.target as Field;
+    if (!field.closest?.('[data-lg-form]') || field.getAttribute('aria-invalid') !== 'true') return;
+    if (field.checkValidity() && field.value.trim() !== '') {
+      field.setAttribute('aria-invalid', 'false');
+      const error = field.form?.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      if (error) error.textContent = '';
+    }
+  };
+  document.addEventListener('input', clear);
+  document.addEventListener('change', clear);
+</script>
+
+<style>
+  .lg-form {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .lg-form__grid {
+    display: grid;
+    gap: 1.125rem 1rem;
+  }
+
+  .lg-form__field {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .lg-form__field > label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .lg-form__req {
+    color: var(--lg-bordo);
+  }
+
+  .lg-form__opt {
+    margin-left: auto;
+    color: var(--lg-muted);
+    font-weight: 400;
+    font-size: 0.8125rem;
+  }
+
+  .lg-form input,
+  .lg-form select,
+  .lg-form textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    border: 1.5px solid var(--lg-rule);
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-sheet);
+    color: var(--lg-ink);
+    font: 400 1rem/1.4 var(--lg-font-body);
+    transition: border-color 0.3s var(--lg-ease);
+    appearance: none;
+  }
+
+  .lg-form textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  .lg-form input::placeholder,
+  .lg-form textarea::placeholder {
+    color: var(--lg-muted);
+    opacity: 0.7;
+  }
+
+  .lg-form select:invalid {
+    color: var(--lg-muted);
+  }
+
+  .lg-form input:hover,
+  .lg-form select:hover,
+  .lg-form textarea:hover {
+    border-color: var(--lg-manila-deep);
+  }
+
+  .lg-form input:focus-visible,
+  .lg-form select:focus-visible,
+  .lg-form textarea:focus-visible {
+    outline: none;
+    border-color: var(--lg-ink);
+  }
+
+  .lg-form [aria-invalid='true'] {
+    border-color: var(--lg-bordo) !important;
+  }
+
+  .lg-form__error {
+    margin: 0;
+    color: var(--lg-bordo);
+    font-size: 0.8125rem;
+  }
+
+  .lg-form__error:empty {
+    display: none;
+  }
+
+  .lg-form__select {
+    position: relative;
+  }
+
+  .lg-form__select select {
+    padding-right: 3rem;
+    cursor: pointer;
+  }
+
+  .lg-form__select :global(svg) {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 1.125rem;
+    height: 1.125rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .lg-form__privacy {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .lg-form__privacy a {
+    color: var(--lg-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  .lg-form__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .lg-form__status {
+    margin: 0;
+    max-width: 26rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .lg-form__status:empty {
+    display: none;
+  }
+
+  .lg-form__status[data-tone='info'] {
+    padding: 0.75rem 1rem;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-manila);
+  }
+
+  .lg-form__status[data-tone='error'] {
+    color: var(--lg-bordo);
+  }
+
+  @media (min-width: 40rem) {
+    .lg-form__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* An odd field right before the textarea would leave a hole in the grid. */
+    .lg-form__field--wide,
+    .lg-form__field:nth-child(odd):nth-last-child(2) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-form input,
+    .lg-form select,
+    .lg-form textarea {
+      transition: none;
+    }
+  }
+</style>

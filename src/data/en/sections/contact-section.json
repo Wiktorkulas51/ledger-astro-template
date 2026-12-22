@@ -1,0 +1,16 @@
+{
+  "title": "Get a quote within 24 hours",
+  "description": "Tell us your form of business and how many documents you process each month, and we will prepare a fixed monthly price for you.",
+  "details": {
+    "address": "ul. Gdańska 47/3, 85-005 Bydgoszcz",
+    "phone": "+48 52 345 67 80",
+    "email": "biuro@ledger-bydgoszcz.pl",
+    "hours": "Monday to Friday, 8:00 AM to 4:00 PM"
+  },
+  "consent": {
+    "before": "By sending the form, you agree to be contacted and you have read our",
+    "linkLabel": "privacy policy",
+    "after": ".",
+    "href": "/privacy-policy/"
+  }
+}

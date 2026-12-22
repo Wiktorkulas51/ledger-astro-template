@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Accounting, payroll and tax advice | Ledger Biuro Rachunkowe",
+    "description": "Accounting for sole traders, companies, payroll and tax advice in Bydgoszcz. Fixed monthly prices and one named accountant for every client, from day one."
+  },
+  "label": "Services",
+  "heroImage": {
+    "alt": "Documents on a desk at the accounting office"
+  },
+  "tagline": "Services",
+  "title": "Accounting, payroll and tax advice from one office.",
+  "lead": "Pick the service that matches your form of business. Each one starts with a short call and a fixed monthly price.",
+  "items": [
+    {
+      "title": "Sole trader accounting",
+      "body": "KPiR, flat tax or tax scale, ZUS and VAT for one-person businesses.",
+      "href": "/services/sole-trader-accounting/",
+      "price": "from PLN 290 net",
+      "image": {
+        "src": "/images/demo/detail-documents.webp",
+        "alt": "Invoices and documents of a sole trader"
+      }
+    },
+    {
+      "title": "Company accounting",
+      "body": "Full bookkeeping for limited companies: balance sheet, CIT, JPK and annual reports.",
+      "href": "/services/company-accounting/",
+      "price": "from PLN 1,200 net",
+      "image": {
+        "src": "/images/demo/meeting-1.webp",
+        "alt": "Owners and an accountant at a meeting table"
+      }
+    },
+    {
+      "title": "Payroll and HR",
+      "body": "Employment contracts, payslips, ZUS and PIT-4R for your employees, with every deadline met.",
+      "href": "/services/payroll/",
+      "price": "from PLN 60 per employee",
+      "image": {
+        "src": "/images/demo/payroll-desk.webp",
+        "alt": "Desk with payroll documents"
+      }
+    },
+    {
+      "title": "Tax advice and audits",
+      "body": "Help with letters from the tax office, explanations of notices and support during a tax inspection.",
+      "href": "/contact/",
+      "price": "Quote in 24 h",
+      "image": {
+        "src": "/images/demo/detail-binders.webp",
+        "alt": "Binders with tax documents on a shelf"
+      }
+    }
+  ],
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

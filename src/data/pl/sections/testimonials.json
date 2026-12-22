@@ -1,0 +1,54 @@
+{
+  "title": "Co mówią klienci po przejściu do nas",
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 187 opinii klientów"
+  },
+  "items": [
+    {
+      "quote": "Płaciłem za usługę, której nigdy nie widziałem. Teraz co miesiąc dostaję raport i telefon. Pierwszy termin, który załatwialiśmy razem, został złożony tydzień wcześniej.",
+      "author": "Krzysztof Nowicki",
+      "role": "Właściciel, JDG",
+      "company": "Nowicki Stolarstwo",
+      "industry": "Stolarstwo",
+      "score": "5",
+      "result": "Miesięczne zamknięcie skróciło się z 9 do 3 dni"
+    },
+    {
+      "quote": "Nasza klinika ma ścisłe zasady dla faktur i płac. Ledger znał je już na pierwszej rozmowie i nigdy nie musiałam tłumaczyć tego samego dwa razy.",
+      "author": "Marta Lis",
+      "role": "Kierowniczka praktyki",
+      "company": "Gabinety Lis",
+      "industry": "Branża medyczna",
+      "score": "5",
+      "result": "Brak zawiadomień o karach przez ostatnie 12 miesięcy"
+    },
+    {
+      "quote": "Wypłaty z marketplace'ów to był bałagan. Teraz każda wypłata jest dopasowana do faktury i wiem wreszcie, ile zarobiłem w danym miesiącu.",
+      "author": "Bartosz Duda",
+      "role": "Właściciel sklepu internetowego",
+      "company": "Duda Tekstylia Domowe",
+      "industry": "E-commerce",
+      "score": "5",
+      "result": "Uzgadnianie skróciło się z 2 dni do 2 godzin w miesiącu"
+    },
+    {
+      "quote": "Płace prowadziły nam trzy osoby w dwóch biurach. Teraz robi to jeden zespół, a pracownicy wiedzą, gdzie jest ich pasek wypłaty.",
+      "author": "Ewa Sokołowska",
+      "role": "Współwłaścicielka",
+      "company": "Pracownia Architektury Sokołowska",
+      "industry": "Architektura",
+      "score": "5",
+      "result": "Oszczędność 14 godzin pracy wewnętrznej w każdym miesiącu"
+    },
+    {
+      "quote": "Urząd skarbowy wysłał pismo o deklaracji VAT z 2023 roku. Ledger przeczytał je, wyjaśnił prostym językiem i odpowiedział przed terminem.",
+      "author": "Rafał Wieczorek",
+      "role": "Właściciel, JDG",
+      "company": "Wieczorek IT",
+      "industry": "Usługi IT",
+      "score": "5",
+      "result": "Pismo załatwione na czas, bez kary"
+    }
+  ]
+}

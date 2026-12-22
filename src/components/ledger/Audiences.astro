@@ -1,0 +1,301 @@
+---
+// „Dla kogo” jako przekładki: zakładki stoją na górnej krawędzi panelu, a aktywna łączy się z nim.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { audiences } = getContent(locale);
+// Zdjęcie dopasowane do sytuacji odbiorcy, w kolejności zakładek z danych.
+const photos = ['/images/demo/detail-documents.webp', '/images/demo/meeting-1.webp', '/images/demo/detail-binders.webp', '/images/demo/office-2.webp'];
+const tones = ['bordo', 'manila', 'ink', 'manila'];
+---
+
+<Sheet id="dla-kogo" tab={t('ledger.tab.audiences')} tone="bordo" index={index} labelledby="lg-aud-title">
+  <div class="lg-aud">
+    <header class="lg-aud__head">
+      <h2 id="lg-aud-title" class="lg-h2">{noOrphans(audiences.title)}</h2>
+      <p class="lg-lead">{noOrphans(audiences.description)}</p>
+    </header>
+
+    <div class="lg-aud__binder" data-lg-tabs>
+      <div class="lg-aud__tabs" role="tablist" aria-labelledby="lg-aud-title">
+        {audiences.tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`lg-aud-tab-${i}`}
+            class={`lg-aud__tab lg-aud__tab--${tones[i % tones.length]}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`lg-aud-panel-${i}`}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {audiences.tabs.map((tab, i) => (
+        <div class="lg-aud__panel" role="tabpanel" id={`lg-aud-panel-${i}`} aria-labelledby={`lg-aud-tab-${i}`} hidden={i !== 0}>
+          <div class="lg-aud__story">
+            <p class="lg-aud__situation">{noOrphans(tab.situation)}</p>
+            <dl class="lg-aud__volume">
+              <dt>{t('ledger.typicalVolume')}</dt>
+              <dd class="lg-num">{tab.documents}</dd>
+            </dl>
+            <a class="lg-link" href={tab.link.href}>
+              {tab.link.label}
+              <LedgerIcon name="arrow" />
+            </a>
+          </div>
+          <div class="lg-aud__scope">
+            <p class="lg-aud__scope-title">{t('ledger.scope')}</p>
+            <ul>
+              {tab.scope.map((item) => (
+                <li>
+                  <LedgerIcon name="check" />
+                  <span>{noOrphans(item)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure class="lg-aud__photo">
+            <img src={photos[i % photos.length]} alt="" width="1536" height="1024" loading="lazy" />
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+</Sheet>
+
+<script>
+  // Zakładki według wzorca WAI-ARIA: strzałki przechodzą między zakładkami, Home i End na skraje.
+  const init = () => {
+    document.querySelectorAll<HTMLElement>('[data-lg-tabs]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const select = (next: HTMLButtonElement, focus = false) => {
+        tabs.forEach((tab) => {
+          const active = tab === next;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          const panel = root.querySelector<HTMLElement>(`#${tab.getAttribute('aria-controls')}`);
+          if (panel) panel.hidden = !active;
+        });
+        if (focus) next.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (event) => {
+          const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          select(tabs[(keys[event.key] + tabs.length) % tabs.length], true);
+        });
+      });
+    });
+  };
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .lg-aud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .lg-aud__head {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .lg-aud__head .lg-h2 {
+    max-width: 16ch;
+  }
+
+  .lg-aud__tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding-left: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lg-aud__tab {
+    flex: none;
+    position: relative;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--tab-bg);
+    color: var(--tab-fg);
+    font: 600 0.9375rem/1 var(--lg-font-body);
+    cursor: pointer;
+    transform: translateY(0.375rem);
+    transition: transform 0.45s var(--lg-ease), background-color 0.3s var(--lg-ease), color 0.3s var(--lg-ease);
+  }
+
+  .lg-aud__tab--bordo { --tab-bg: var(--lg-bordo-soft); --tab-fg: var(--lg-bordo-deep); }
+  .lg-aud__tab--manila { --tab-bg: var(--lg-manila); --tab-fg: var(--lg-ink); }
+  .lg-aud__tab--ink { --tab-bg: var(--lg-ink); --tab-fg: var(--lg-on-ink); }
+
+  .lg-aud__tab:hover {
+    transform: translateY(0.125rem);
+  }
+
+  .lg-aud__tab[aria-selected='true'] {
+    background: var(--lg-bone);
+    color: var(--lg-ink);
+    transform: none;
+  }
+
+  .lg-aud__panel {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-radius: 0 var(--lg-radius) var(--lg-radius) var(--lg-radius);
+    background: var(--lg-bone);
+  }
+
+  .lg-aud__panel:not([hidden]) {
+    animation: lg-aud-in 0.5s var(--lg-ease);
+  }
+
+  @keyframes lg-aud-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .lg-aud__story {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .lg-aud__situation {
+    margin: 0;
+    font: 400 clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem)/1.25 var(--lg-font-display);
+    font-variation-settings: 'opsz' 36;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .lg-aud__volume {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lg-rule);
+    width: 100%;
+  }
+
+  .lg-aud__volume dt {
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lg-aud__volume dd {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .lg-aud__scope-title {
+    margin: 0 0 1rem;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lg-aud__scope ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-aud__scope li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--lg-rule);
+    font-size: 0.9875rem;
+  }
+
+  .lg-aud__scope li:first-child {
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-aud__scope :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-aud__photo {
+    background: var(--lg-bone-2);
+    margin: 0;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .lg-aud__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .lg-aud__head {
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .lg-aud__panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg-aud__photo {
+      grid-column: 1 / -1;
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .lg-aud__panel {
+      grid-template-columns: 1.1fr 1fr 0.9fr;
+      gap: 3rem;
+    }
+
+    .lg-aud__photo {
+      grid-column: auto;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-aud__tab,
+    .lg-aud__panel:not([hidden]) {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>

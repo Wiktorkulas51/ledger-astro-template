@@ -1,0 +1,34 @@
+{
+  "title": "Pytania, które słyszymy najczęściej",
+  "description": "Jeśli Twojego pytania tu nie ma, zapytaj nas, kiedy prosisz o wycenę.",
+  "items": [
+    {
+      "question": "Ile to kosztuje?",
+      "answer": "Cena zależy od liczby dokumentów w miesiącu i formy działalności. Najtańszy pakiet to 290 zł netto za do 20 dokumentów. Pełna lista jest w sekcji cennika."
+    },
+    {
+      "question": "Co liczy się jako dokument?",
+      "answer": "Jedna faktura, paragon, pozycja z wyciągu bankowego albo zawiadomienie ZUS, które księgujemy. Liczymy dokumenty w miesiącu, więc znasz cenę, zanim zaczniesz."
+    },
+    {
+      "question": "Czy przejmiecie księgi z innego biura?",
+      "answer": "Tak. Przejmujemy księgę, konta podatkowe i ZUS oraz otwarte pozycje, a termin przekazania uzgadniamy z wyprzedzeniem."
+    },
+    {
+      "question": "Kto odpowiada za błędy?",
+      "answer": "Mamy ubezpieczenie odpowiedzialności zawodowej do 500 000 euro. Zanim podpiszesz umowę, możesz zobaczyć polisę."
+    },
+    {
+      "question": "Jak przekazywać dokumenty?",
+      "answer": "E-mailem, zdjęciem z telefonu albo przez wspólny folder. Większość jednoosobowych firm wysyła wszystko raz w miesiącu."
+    },
+    {
+      "question": "Co, jeśli urząd skarbowy albo ZUS wyśle zawiadomienie o kontroli?",
+      "answer": "Czytamy zawiadomienie, wyjaśniamy, czego dotyczy, i przygotowujemy odpowiedź razem z Tobą. Jeśli Twój pakiet obejmuje wsparcie w kontroli, bierzemy udział w spotkaniach."
+    },
+    {
+      "question": "Czy jest umowa i jak ją zakończyć?",
+      "answer": "Tak, prosta umowa na czas nieokreślony. Można ją wypowiedzieć z jednomiesięcznym okresem, a na żądanie wydajemy wszystkie dokumenty."
+    }
+  ]
+}

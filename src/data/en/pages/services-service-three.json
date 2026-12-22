@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Payroll and HR for employers | Ledger Biuro Rachunkowe",
+    "description": "Payroll, employment contracts, ZUS and PIT-4R for employers in Bydgoszcz. Payslips by the 5th, and every extra charge is listed in the price list."
+  },
+  "label": "Payroll and HR",
+  "heroImage": {
+    "alt": "Payroll documents and a calculator",
+    "note": "PLN 60 per employee, PLN 40 per civil contract"
+  },
+  "tagline": "Services, payroll",
+  "title": "Payroll and HR that pay the right amount on time.",
+  "lead": "We prepare contracts, payslips and ZUS declarations for your employees. You know the cost of each person before the month starts.",
+  "image": {
+    "src": "/images/demo/payroll-desk.webp",
+    "alt": "Desk with payroll documents and a calculator"
+  },
+  "price": {
+    "amount": "From PLN 60 per employee",
+    "note": "net a month, PLN 40 per civil contract"
+  },
+  "facts": ["Payslips ready by the 5th", "ZUS filed the day changes happen", "You approve every filing"],
+  "weDo": {
+    "title": "What we do",
+    "intro": "Everything around employment, from the contract to the payslip and the ZUS filing.",
+    "items": [
+      {
+        "title": "Employment contracts",
+        "body": "We prepare the contract, the work regulations and the notices the law requires."
+      },
+      {
+        "title": "Monthly payroll",
+        "body": "We calculate salaries, bonuses and deductions, and prepare the payslips by the 5th."
+      },
+      {
+        "title": "ZUS declarations",
+        "body": "We file the ZUS DRA and the monthly declarations, and pay the contributions by the 20th."
+      },
+      {
+        "title": "PIT-4R",
+        "body": "We calculate and file the PIT-4R with the advance payments for each employee."
+      },
+      {
+        "title": "Leave and absences",
+        "body": "We keep the leave balances, sick leave and absences in one place."
+      },
+      {
+        "title": "Civil contracts",
+        "body": "We handle contracts of mandate and commission with the correct contributions."
+      },
+      {
+        "title": "Changes in staff",
+        "body": "New hires, resignations and pay changes are registered with ZUS on the same day."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "What we need from you",
+    "intro": "The information we need once, then monthly updates.",
+    "items": [
+      {
+        "title": "Employee data",
+        "body": "Name, address, PESEL, bank account and the start date of work for each person."
+      },
+      {
+        "title": "Working time and leave",
+        "body": "A monthly list of hours, overtime, sick leave and absences."
+      },
+      {
+        "title": "Pay terms",
+        "body": "Gross pay, bonuses and any other regular payments."
+      },
+      {
+        "title": "Signed contracts",
+        "body": "Copies of the employment contracts and of any changes to them."
+      },
+      {
+        "title": "A contact in your company",
+        "body": "One person who confirms the timesheet by the 3rd of each month."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "How much does payroll cost?",
+        "answer": "PLN 60 net per employee on payroll and PLN 40 per civil contract, added to your monthly accounting plan."
+      },
+      {
+        "question": "Can you take over payroll in the middle of the year?",
+        "answer": "Yes. We take over the records from the first day of the month and handle the year-to-date figures."
+      },
+      {
+        "question": "Who submits the ZUS filing?",
+        "answer": "We prepare the filing and you approve it before submission, so you keep control over what is sent."
+      },
+      {
+        "question": "Do you answer employee questions?",
+        "answer": "Our staff answer questions about payslips and contracts, and the employee gets a short written reply."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

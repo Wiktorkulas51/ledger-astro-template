@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Pełna księgowość spółek",
+    "description": "Pełne prowadzenie ksiąg spółek z o.o. w Bydgoszczy: bilans, CIT, JPK i sprawozdania roczne, od 1 200 zł netto miesięcznie."
+  },
+  "label": "Pełna księgowość spółek",
+  "heroImage": {
+    "alt": "Dokumenty spółki na biurku",
+    "note": "Cena zależy od liczby dokumentów i zakresu sprawozdawczości"
+  },
+  "tagline": "Usługi, spółki",
+  "title": "Pełna księgowość Twojej spółki, bez niespodzianek na koniec roku.",
+  "lead": "Prowadzimy księgę, przygotowujemy bilans, składamy CIT i JPK i zamykamy rok bez pośpiechu. Od 1 200 zł netto miesięcznie.",
+  "image": {
+    "src": "/images/demo/meeting-1.webp",
+    "alt": "Właściciele i księgowa przy stole spotkań, omawiający wyniki za rok"
+  },
+  "price": {
+    "amount": "Od 1 200 zł",
+    "note": "netto miesięcznie, bez sprawozdań rocznych"
+  },
+  "facts": ["Zamknięcie miesiąca do 10. dnia", "Dostęp do banku tylko do odczytu", "Pomoc przy kontroli podatkowej"],
+  "weDo": {
+    "title": "Co robimy",
+    "intro": "Pełny cykl księgowości spółki, od pierwszej faktury po podpisane sprawozdanie roczne.",
+    "items": [
+      {
+        "title": "Prowadzenie ksiąg",
+        "body": "Każdą operację księgujemy w dzienniku, uzgadniamy konta bankowe i dbamy o czysty plan kont."
+      },
+      {
+        "title": "Miesięczne zamknięcie",
+        "body": "Zamykamy każdy miesiąc do 10. dnia, żebyś widział realny wynik i stan gotówki."
+      },
+      {
+        "title": "Zeznania CIT",
+        "body": "Wyliczamy zaliczki, przygotowujemy roczne zeznanie CIT i składamy je na czas."
+      },
+      {
+        "title": "JPK i VAT",
+        "body": "Składamy JPK_V7M, JPK_FA i deklarację VAT, a liczby sprawdzamy przed wysłaniem."
+      },
+      {
+        "title": "Bilans i rachunek zysków i strat",
+        "body": "Przygotowujemy bilans, rachunek zysków i strat oraz informację dodatkową za rok."
+      },
+      {
+        "title": "Dokumenty wspólników",
+        "body": "Przygotowujemy uchwały, roczne sprawozdania finansowe i dokumenty do rejestru."
+      },
+      {
+        "title": "Raporty dla zarządu",
+        "body": "Miesięczne podsumowanie dla właścicieli z kosztami, przychodami i punktami wymagającymi decyzji."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "Czego potrzebujemy od Ciebie",
+    "intro": "Informacje, które pozwalają zamknąć księgi szybciej.",
+    "items": [
+      {
+        "title": "Dokumenty spółki",
+        "body": "Umowa spółki, odpis z Krajowego Rejestru Sądowego (KRS) i lista wspólników."
+      },
+      {
+        "title": "Dostęp do banku",
+        "body": "Dostęp tylko do odczytu do wszystkich rachunków firmowych i wyciągów z kart."
+      },
+      {
+        "title": "Faktury i umowy",
+        "body": "Wszystkie faktury sprzedaży i zakupu oraz umowy o wartości powyżej 10 000 zł."
+      },
+      {
+        "title": "Majątek i zapasy",
+        "body": "Lista środków trwałych, zapasów i wszystkich umów leasingu."
+      },
+      {
+        "title": "Osoba decyzyjna",
+        "body": "Członek zarządu albo właściciel, który zatwierdza zamknięcie i podpisuje zeznania."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pytania",
+    "items": [
+      {
+        "question": "Co zawiera miesięczna cena?",
+        "answer": "Księgowość, miesięczne zamknięcie, VAT i JPK. Sprawozdania roczne i zeznania CIT są wyceniane osobno w umowie."
+      },
+      {
+        "question": "Ile trwa przejście?",
+        "answer": "Zwykle około 30 dni. Termin przekazania uzgadniamy ze starym biurem, a poprzedni rok zamykamy razem z nim."
+      },
+      {
+        "question": "Czy obsługujecie kontrolę podatkową?",
+        "answer": "Tak. Przygotowujemy dokumenty, wyjaśniamy każde stanowisko i bierzemy udział w spotkaniach z kontrolerem."
+      },
+      {
+        "question": "Co, jeśli dane nie będą gotowe na czas?",
+        "answer": "Termin zamknięcia ustalamy w umowie, a jeśli brakuje dokumentu, mówimy o tym z wyprzedzeniem."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

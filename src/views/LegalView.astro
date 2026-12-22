@@ -1,0 +1,125 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PageHead from '@components/ledger/PageHead.astro';
+import Sheet from '@components/ledger/Sheet.astro';
+
+interface Props {
+  page: 'privacyPage' | 'termsPage' | 'cookiesPage';
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const page = content[Astro.props.page];
+// Spis paragrafów jako kotwice, bo dokumenty prawne czyta się wyrywkowo.
+const anchor = (i: number) => `par-${i + 1}`;
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHead label={page.label} title={page.title} lead={page.lead} tone="ink" compact />
+
+  <div class="lg-stack">
+    <Sheet id="dokument" tab={t('ledger.tab.document')} tone="manila" index={0}>
+      <div class="lg-legal">
+        <nav class="lg-legal__toc" aria-label={page.title}>
+          <ol>
+            {page.sections.map((section, i) => (
+              <li><a href={`#${anchor(i)}`}><span class="lg-num">§ {i + 1}</span>{section.heading}</a></li>
+            ))}
+          </ol>
+        </nav>
+        <div class="lg-legal__body">
+          {page.sections.map((section, i) => (
+            <section id={anchor(i)} class="lg-legal__par">
+              <h2 class="lg-h3"><span class="lg-num">§ {i + 1}</span> {noOrphans(section.heading)}</h2>
+              <p>{noOrphans(section.body)}</p>
+            </section>
+          ))}
+        </div>
+      </div>
+    </Sheet>
+  </div>
+</Layout>
+
+<style>
+  .lg-legal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .lg-legal__toc ol {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-legal__toc a {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--lg-radius-sm);
+    color: var(--lg-ink);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: background-color 0.3s var(--lg-ease);
+  }
+
+  .lg-legal__toc a span {
+    flex: none;
+    width: 2.25rem;
+    color: var(--lg-bordo);
+    font-weight: 600;
+  }
+
+  .lg-legal__toc a:hover {
+    background: var(--lg-bone);
+  }
+
+  .lg-legal__par {
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--lg-rule);
+    scroll-margin-top: calc(var(--lg-bar-h) + 1.5rem);
+  }
+
+  .lg-legal__par:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lg-legal__par h2 span {
+    color: var(--lg-bordo);
+  }
+
+  .lg-legal__par p {
+    margin: 0.75rem 0 0;
+    max-width: 62ch;
+    color: var(--lg-muted);
+    line-height: 1.7;
+  }
+
+  @media (min-width: 64rem) {
+    .lg-legal {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .lg-legal__toc {
+      position: sticky;
+      top: calc(var(--lg-bar-h) + 1.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-legal__toc a {
+      transition: none;
+    }
+  }
+</style>

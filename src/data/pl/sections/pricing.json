@@ -1,0 +1,73 @@
+{
+  "calculator": {
+    "title": "Policz swoją miesięczną opłatę",
+    "documents": { "label": "Dokumenty w miesiącu", "max": 150, "initial": 35 },
+    "employees": { "label": "Pracownicy na etacie", "max": 20 },
+    "contracts": { "label": "Umowy zlecenia i o dzieło w miesiącu", "max": 20 },
+    "plans": [
+      { "limit": 20, "price": 290 },
+      { "limit": 50, "price": 450 },
+      { "limit": 100, "price": 690 },
+      { "limit": null, "price": 1200 }
+    ],
+    "employeeRate": 60,
+    "contractRate": 40,
+    "planLabel": "Twój pakiet",
+    "totalLabel": "Netto miesięcznie",
+    "priceFormat": "{value} zł",
+    "fromFormat": "od {value} zł",
+    "note": "Ceny netto. Kwotę potwierdzamy w umowie, zanim przeniesiesz do nas księgowość."
+  },
+  "title": "Cena zależy od liczby dokumentów",
+  "description": "Płacisz za liczbę dokumentów w miesiącu, netto. Nic nie dolicza się później.",
+  "highlightBadge": "Najczęściej wybierany",
+  "plans": [
+    {
+      "name": "Start",
+      "documents": "Do 20 dokumentów",
+      "price": "290 zł",
+      "priceNote": "netto miesięcznie",
+      "highlighted": false,
+      "cta": { "label": "Wybieram Start", "href": "/contact/" }
+    },
+    {
+      "name": "Firma",
+      "documents": "Do 50 dokumentów",
+      "price": "450 zł",
+      "priceNote": "netto miesięcznie",
+      "highlighted": true,
+      "cta": { "label": "Wybieram Firma", "href": "/contact/" }
+    },
+    {
+      "name": "Rozwój",
+      "documents": "Do 100 dokumentów",
+      "price": "690 zł",
+      "priceNote": "netto miesięcznie",
+      "highlighted": false,
+      "cta": { "label": "Wybieram Rozwój", "href": "/contact/" }
+    },
+    {
+      "name": "Spółka",
+      "documents": "Pełna księgowość spółki",
+      "price": "od 1 200 zł",
+      "priceNote": "netto miesięcznie",
+      "highlighted": false,
+      "cta": { "label": "Pytam o Spółkę", "href": "/contact/" }
+    }
+  ],
+  "features": [
+    { "label": "Dokumenty miesięcznie", "values": ["Do 20", "Do 50", "Do 100", "Według umowy"] },
+    { "label": "Deklaracje VAT i JPK_V7M", "values": ["Tak", "Tak", "Tak", "Tak"] },
+    { "label": "ZUS DRA i składki", "values": ["Tak", "Tak", "Tak", "Tak"] },
+    { "label": "Kalendarz podatkowy i przypomnienia", "values": ["Tak", "Tak", "Tak", "Tak"] },
+    { "label": "Konsultacja miesięczna", "values": ["Nie", "30 min", "1 godz.", "2 godz."] },
+    { "label": "Stały opiekun", "values": ["E-mail", "E-mail i telefon", "Telefon i e-mail", "Dedykowany księgowy"] },
+    { "label": "Raport miesięczny", "values": ["Nie", "Tak", "Tak", "Tak"] },
+    { "label": "Wsparcie podczas kontroli podatkowej", "values": ["Nie", "Nie", "Tak", "Tak"] }
+  ],
+  "extras": [
+    { "label": "Pracownik na etacie", "price": "60 zł miesięcznie" },
+    { "label": "Umowa zlecenia lub o dzieło", "price": "40 zł za umowę" }
+  ],
+  "note": "Ceny są netto. Do faktur doliczamy VAT 23%, jeśli wymaga tego prawo. Dokument to faktura, paragon, pozycja z wyciągu albo zawiadomienie ZUS, które księgujemy. Każdy dodatkowy koszt jest wymieniony tutaj."
+}

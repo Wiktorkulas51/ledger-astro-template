@@ -1,0 +1,173 @@
+---
+// Zespół: ludzie, którzy podpisują deklaracje. Uprawnienia stoją jak wpis z pieczątką pod portretem.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { team } = getContent(locale);
+---
+
+<Sheet id="zespol" tab={t('ledger.tab.team')} tone="manila" index={index} labelledby="lg-team-title">
+  <div class="lg-team">
+    <header class="lg-team__head">
+      <h2 id="lg-team-title" class="lg-h2">{noOrphans(team.title)}</h2>
+      <p class="lg-lead">{noOrphans(team.description)}</p>
+    </header>
+
+    <ul class="lg-team__list">
+      {team.members.map((member) => (
+        <li class="lg-team__card">
+          <figure>
+            <img src={member.image.src} alt={member.image.alt} width="1122" height="1402" loading="lazy" />
+          </figure>
+          <div class="lg-team__text">
+            <h3 class="lg-h3">{member.name}</h3>
+            <p class="lg-team__role">{member.role}</p>
+            <p class="lg-team__cred">
+              <LedgerIcon name="stamp" />
+              <span>{member.credential}</span>
+            </p>
+            <p class="lg-team__exp">{member.experience}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Sheet>
+
+<style>
+  .lg-team {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .lg-team__head {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .lg-team__head .lg-h2 {
+    max-width: 15ch;
+  }
+
+  .lg-team__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(15rem, 78%);
+    gap: 1rem;
+    margin: 0 calc(clamp(1.25rem, 4.5vw, 4.5rem) * -1);
+    padding: 0 clamp(1.25rem, 4.5vw, 4.5rem) 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+    scrollbar-width: none;
+  }
+
+  .lg-team__card {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    scroll-snap-align: start;
+  }
+
+  .lg-team__card figure {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+    background: var(--lg-bone-2);
+  }
+
+  .lg-team__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 0.8s var(--lg-ease);
+  }
+
+  .lg-team__card:hover img {
+    transform: scale(1.03);
+  }
+
+  .lg-team__text {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .lg-team__role {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lg-team__cred {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.625rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--lg-rule);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .lg-team__cred :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-team__exp {
+    margin: 0;
+    padding-left: 1.75rem;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 48rem) {
+    .lg-team__head {
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .lg-team__list {
+      grid-auto-columns: minmax(15rem, 42%);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-team__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.75rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    /* Co drugi portret niżej, jak kartki wsunięte w segregator nierówno. */
+    .lg-team__card:nth-child(even) {
+      margin-top: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-team__card img {
+      transition: none;
+    }
+  }
+</style>

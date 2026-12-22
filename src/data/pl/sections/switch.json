@@ -1,0 +1,26 @@
+{
+  "title": "Przejście z innego biura w czterech krokach",
+  "description": "Przejmujemy dokumenty i salda, więc Twoje zeznania i zgłoszenia do ZUS nie opuszczą żadnego miesiąca podczas zmiany.",
+  "steps": [
+    {
+      "time": "Dzień 1",
+      "title": "Rozmowa i wycena",
+      "description": "Patrzymy na Twoje ostatnie zeznania, dokumenty i salda, a potem uzgadniamy stałą cenę miesięczną."
+    },
+    {
+      "time": "Do 7 dni",
+      "title": "Pełnomocnictwo i wypowiedzenie",
+      "description": "Podpisujesz pełnomocnictwo dla nas. Wysyłamy wypowiedzenie do poprzedniego biura i prosimy o dokumenty."
+    },
+    {
+      "time": "Do 14 dni",
+      "title": "Przejęcie dokumentów i sald",
+      "description": "Kopiujemy księgę, konta podatkowe i ZUS oraz otwarte pozycje, a potem sprawdzamy je z poprzednim zamknięciem."
+    },
+    {
+      "time": "Koniec pierwszego miesiąca",
+      "title": "Pierwszy miesiąc zamknięty u nas",
+      "description": "Dostajesz pierwszy raport miesięczny i rozmowę, w której go omawiamy. Od tej chwili kalendarz pilnujemy my."
+    }
+  ]
+}

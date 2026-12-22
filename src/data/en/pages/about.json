@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Our accounting office since 2009 | Ledger Biuro Rachunkowe",
+    "description": "Ledger Biuro Rachunkowe in Bydgoszcz since 2009: who we are, how our office works and why one accountant keeps each client's file from start to finish."
+  },
+  "label": "About",
+  "heroImage": {
+    "alt": "Office in a Bydgoszcz tenement house",
+    "note": "Our office at ul. Gdańska 47/3 in Bydgoszcz"
+  },
+  "tagline": "About us",
+  "title": "Accounting from one office since 2009.",
+  "lead": "We keep the books for sole traders and companies in Bydgoszcz. Each client has one accountant, one number to call and a clear monthly cost.",
+  "milestones": [
+    {
+      "year": "2009",
+      "text": "We open as a two-person office in Bydgoszcz."
+    },
+    {
+      "year": "2015",
+      "text": "The team grows to five people, and we take on our first limited companies."
+    },
+    {
+      "year": "2019",
+      "text": "We start payroll and HR services for employers."
+    },
+    {
+      "year": "2026",
+      "text": "Nine people keep the books for about 240 clients."
+    }
+  ],
+  "values": [
+    {
+      "title": "We answer within one working day",
+      "body": "A person who knows your file replies within one working day."
+    },
+    {
+      "title": "You know the cost first",
+      "body": "We give you the monthly cost before we start, so the first invoice holds no surprises."
+    },
+    {
+      "title": "Nobody faces the tax office alone",
+      "body": "If the tax office writes to you, we read the letter with you and prepare the answer."
+    }
+  ],
+  "office": {
+    "title": "The office",
+    "body": "A bright office with a view of the street. Paper files stay on site for the legally required period, and scans are kept in an encrypted archive."
+  },
+  "insurance": {
+    "title": "Liability insurance",
+    "body": "Our professional liability insurance covers up to EUR 500,000 per claim. The policy is shown to every client before the agreement is signed."
+  },
+  "team": {
+    "title": "Our team",
+    "body": "Every person who signs a return holds an accounting certificate or a tax adviser entry. Their credentials are listed in the team section on the home page."
+  },
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

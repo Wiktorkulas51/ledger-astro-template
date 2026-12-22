@@ -1,0 +1,545 @@
+---
+// Cennik jako tabela: kolumna pakietu to kartka, wyróżniony pakiet ma języczek i ciemniejszy nagłówek.
+// Dopłaty stoją pod tabelą jawnie, bo odbiorca boi się ukrytych kosztów.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { pricing } = getContent(locale);
+const yes = /^(yes|tak)$/i;
+const no = /^(no|nie)$/i;
+const featured = pricing.plans.findIndex((plan) => plan.highlighted);
+
+// The first result is computed at build time, so the calculator reads correctly before the script runs.
+const calc = pricing.calculator;
+const numberLocale = locale === 'pl' ? 'pl-PL' : 'en-GB';
+const initialPlan = calc ? calc.plans.findIndex((plan) => plan.limit === null || calc.documents.initial <= plan.limit) : -1;
+const initialTotal = calc
+  ? (calc.plans[initialPlan].limit === null ? calc.fromFormat : calc.priceFormat).replace(
+      '{value}',
+      new Intl.NumberFormat(numberLocale, { useGrouping: 'always' } as Intl.NumberFormatOptions).format(calc.plans[initialPlan].price),
+    )
+  : '';
+---
+
+<Sheet id="cennik" tab={t('ledger.tab.pricing')} tone="manila" index={index} labelledby="lg-price-title">
+  <div class="lg-price">
+    <header class="lg-price__head">
+      <h2 id="lg-price-title" class="lg-h2">{noOrphans(pricing.title)}</h2>
+      <p class="lg-lead">{noOrphans(pricing.description)}</p>
+    </header>
+
+    {calc && (
+      <div
+        class="lg-calc"
+        data-lg-calc
+        data-locale={numberLocale}
+        data-config={JSON.stringify({
+          plans: calc.plans,
+          employeeRate: calc.employeeRate,
+          contractRate: calc.contractRate,
+          priceFormat: calc.priceFormat,
+          fromFormat: calc.fromFormat,
+          names: pricing.plans.map((plan) => plan.name),
+        })}
+      >
+        <p class="lg-calc__title">{calc.title}</p>
+        <div class="lg-calc__fields">
+          {[
+            { id: 'documents', label: calc.documents.label, max: calc.documents.max, value: calc.documents.initial },
+            { id: 'employees', label: calc.employees.label, max: calc.employees.max, value: 0 },
+            { id: 'contracts', label: calc.contracts.label, max: calc.contracts.max, value: 0 },
+          ].map((field) => (
+            <div class="lg-calc__field">
+              <div class="lg-calc__row">
+                <label for={`lg-calc-${field.id}`}>{field.label}</label>
+                <output class="lg-calc__value lg-num" for={`lg-calc-${field.id}`} data-calc-output={field.id}>{field.value}</output>
+              </div>
+              <input class="lg-calc__range" type="range" id={`lg-calc-${field.id}`} min="0" max={field.max} step="1" value={field.value} data-calc-input={field.id} />
+            </div>
+          ))}
+        </div>
+        <dl class="lg-calc__result" aria-live="polite">
+          <div>
+            <dt>{calc.planLabel}</dt>
+            <dd data-calc-plan>{pricing.plans[initialPlan].name}</dd>
+          </div>
+          <div>
+            <dt>{calc.totalLabel}</dt>
+            <dd class="lg-calc__total lg-num" data-calc-total>{initialTotal}</dd>
+          </div>
+        </dl>
+        <p class="lg-calc__note">{noOrphans(calc.note)}</p>
+      </div>
+    )}
+
+    <div class="lg-price__scroll" tabindex="0" role="region" aria-labelledby="lg-price-title">
+      <table class="lg-price__table">
+        <thead>
+          <tr>
+            <td class="lg-price__corner"></td>
+            {pricing.plans.map((plan, i) => (
+              <th scope="col" class:list={['lg-price__plan', i === featured && 'is-featured', i === initialPlan && 'is-match']} data-col={i}>
+                {i === featured && <span class="lg-price__badge">{pricing.highlightBadge}</span>}
+                <span class="lg-price__name">{plan.name}</span>
+                <span class="lg-price__docs">{plan.documents}</span>
+                <span class="lg-price__amount lg-num">{plan.price}</span>
+                <span class="lg-price__per">{plan.priceNote}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {pricing.features.map((feature) => (
+            <tr>
+              <th scope="row">{feature.label}</th>
+              {feature.values.map((value, i) => (
+                <td class:list={[i === featured && 'is-featured', i === initialPlan && 'is-match']} data-col={i}>
+                  {yes.test(value) ? (
+                    <span class="lg-price__yes"><LedgerIcon name="check" /><span class="sr-only">{value}</span></span>
+                  ) : no.test(value) ? (
+                    <span class="lg-price__no"><span aria-hidden="true"></span><span class="sr-only">{value}</span></span>
+                  ) : (
+                    <span>{value}</span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            {pricing.plans.map((plan, i) => (
+              <td class:list={[i === featured && 'is-featured', i === initialPlan && 'is-match']} data-col={i}>
+                <a class:list={['lg-btn', 'lg-btn--sm', i !== featured && 'lg-btn--outline']} href={plan.cta.href}>
+                  <span>{plan.cta.label}</span>
+                  {i === featured && <span class="lg-btn__dot"><LedgerIcon name="arrow" /></span>}
+                </a>
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="lg-price__foot">
+      <div class="lg-price__extras">
+        <p class="lg-price__extras-title">{t('ledger.extras')}</p>
+        <ul>
+          {pricing.extras.map((extra) => (
+            <li>
+              <span>{extra.label}</span>
+              <span class="lg-price__leader" aria-hidden="true"></span>
+              <strong class="lg-num">{extra.price}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="lg-price__note">{noOrphans(pricing.note)}</p>
+    </div>
+  </div>
+</Sheet>
+
+<script>
+  type Config = {
+    plans: { limit: number | null; price: number }[];
+    employeeRate: number;
+    contractRate: number;
+    priceFormat: string;
+    fromFormat: string;
+    names: string[];
+  };
+
+  // The plan follows the document count; payroll and contracts are added on top, exactly like the extras below the table.
+  function update(root: HTMLElement) {
+    const config = JSON.parse(root.dataset.config ?? '{}') as Config;
+    const read = (id: string) => Number(root.querySelector<HTMLInputElement>(`[data-calc-input="${id}"]`)?.value ?? 0);
+    const documents = read('documents');
+    const employees = read('employees');
+    const contracts = read('contracts');
+    const index = config.plans.findIndex((plan) => plan.limit === null || documents <= plan.limit);
+    const plan = config.plans[index];
+    const total = plan.price + employees * config.employeeRate + contracts * config.contractRate;
+    const format = plan.limit === null ? config.fromFormat : config.priceFormat;
+
+    root.querySelectorAll<HTMLOutputElement>('[data-calc-output]').forEach((output) => {
+      output.textContent = String(read(output.dataset.calcOutput!));
+    });
+    root.querySelectorAll<HTMLInputElement>('[data-calc-input]').forEach((input) => {
+      input.style.setProperty('--lg-fill', `${(Number(input.value) / Number(input.max)) * 100}%`);
+    });
+    root.querySelector('[data-calc-plan]')!.textContent = config.names[index];
+    root.querySelector('[data-calc-total]')!.textContent = format.replace('{value}', new Intl.NumberFormat(root.dataset.locale, { useGrouping: 'always' } as Intl.NumberFormatOptions).format(total));
+    root.closest('.lg-price')?.querySelectorAll<HTMLElement>('[data-col]').forEach((cell) => {
+      cell.classList.toggle('is-match', Number(cell.dataset.col) === index);
+    });
+  }
+
+  document.addEventListener('input', (event) => {
+    const root = (event.target as HTMLElement).closest<HTMLElement>('[data-lg-calc]');
+    if (root) update(root);
+  });
+
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-lg-calc]').forEach(update));
+</script>
+
+<style>
+  .lg-calc {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    border: 1.5px dashed var(--lg-manila-deep);
+    border-radius: var(--lg-radius);
+    background: var(--lg-sheet);
+  }
+
+  .lg-calc__title {
+    margin: 0;
+    font: 500 1.375rem/1.2 var(--lg-font-display);
+  }
+
+  .lg-calc__fields {
+    display: grid;
+    gap: 1.25rem 2rem;
+  }
+
+  .lg-calc__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .lg-calc__value {
+    font: 500 1.5rem/1 var(--lg-font-display);
+    color: var(--lg-bordo);
+  }
+
+  .lg-calc__range {
+    --lg-fill: 0%;
+    width: 100%;
+    height: 2.25rem;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .lg-calc__range::-webkit-slider-runnable-track {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lg-bordo) var(--lg-fill), var(--lg-rule) var(--lg-fill));
+  }
+
+  .lg-calc__range::-moz-range-track {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lg-bordo) var(--lg-fill), var(--lg-rule) var(--lg-fill));
+  }
+
+  .lg-calc__range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: -0.5625rem;
+    border: 3px solid var(--lg-sheet);
+    border-radius: 50%;
+    background: var(--lg-bordo);
+    box-shadow: 0 0 0 1px var(--lg-bordo);
+  }
+
+  .lg-calc__range::-moz-range-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 3px solid var(--lg-sheet);
+    border-radius: 50%;
+    background: var(--lg-bordo);
+    box-shadow: 0 0 0 1px var(--lg-bordo);
+  }
+
+  .lg-calc__range:focus-visible {
+    outline: 2px solid var(--lg-bordo);
+    outline-offset: 2px;
+  }
+
+  .lg-calc__result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-calc__result dt {
+    font-size: 0.875rem;
+    color: var(--lg-muted);
+  }
+
+  .lg-calc__result dd {
+    margin: 0.25rem 0 0;
+    font: 500 1.5rem/1.1 var(--lg-font-display);
+  }
+
+  .lg-calc__result .lg-calc__total {
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    color: var(--lg-bordo);
+  }
+
+  .lg-calc__note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--lg-muted);
+  }
+
+  /* The matching column gets a bordo frame, so the table answers "which plan is mine" without reading every row. */
+  .lg-price__table .is-match {
+    box-shadow: inset 2px 0 0 var(--lg-bordo), inset -2px 0 0 var(--lg-bordo);
+  }
+
+  .lg-price__table thead .is-match {
+    box-shadow: inset 2px 0 0 var(--lg-bordo), inset -2px 0 0 var(--lg-bordo), inset 0 2px 0 var(--lg-bordo);
+  }
+
+  .lg-price__table tfoot .is-match {
+    box-shadow: inset 2px 0 0 var(--lg-bordo), inset -2px 0 0 var(--lg-bordo), inset 0 -2px 0 var(--lg-bordo);
+  }
+
+  @media (min-width: 48rem) {
+    .lg-calc__fields {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .lg-price {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .lg-price__head {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .lg-price__head .lg-h2 {
+    max-width: 18ch;
+  }
+
+  .lg-price__scroll {
+    /* Ukryte etykiety sr-only w komórkach muszą mieć blok zawierający wewnątrz przewijanego pola. */
+    position: relative;
+    min-width: 0;
+    overflow-x: auto;
+    margin-inline: calc(clamp(1.25rem, 4.5vw, 4.5rem) * -1);
+    padding: 2rem clamp(1.25rem, 4.5vw, 4.5rem) 0.5rem;
+    scrollbar-width: thin;
+  }
+
+  .lg-price__table {
+    width: 100%;
+    min-width: 50rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .lg-price__table th,
+  .lg-price__table td {
+    padding: 0.9375rem 1.25rem;
+    border-bottom: 1px solid var(--lg-rule);
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9375rem;
+  }
+
+  .lg-price__table tbody th {
+    width: 26%;
+    padding-left: 0;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .lg-price__corner {
+    border-bottom-color: transparent !important;
+  }
+
+  .lg-price__plan {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.25rem !important;
+    vertical-align: bottom !important;
+  }
+
+  .lg-price__plan > span {
+    display: block;
+  }
+
+  .lg-price__name {
+    font: 500 1.5rem/1.1 var(--lg-font-display);
+    font-variation-settings: 'opsz' 36;
+  }
+
+  .lg-price__docs {
+    margin-top: 0.375rem;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .lg-price__amount {
+    margin-top: 1.25rem;
+    font: 400 clamp(2rem, 1.6rem + 1.2vw, 2.75rem)/1 var(--lg-font-display);
+    font-variation-settings: 'opsz' 60;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .lg-price__per {
+    margin-top: 0.375rem;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  /* Wyróżniona kolumna: kartka bordo z języczkiem nad nagłówkiem. */
+  .lg-price__table .is-featured {
+    background: var(--lg-bone);
+    border-bottom-color: var(--lg-bone-2);
+  }
+
+  .lg-price__table .lg-price__plan.is-featured {
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    border-radius: var(--lg-radius) var(--lg-radius) 0 0;
+    border-bottom-color: var(--lg-bordo);
+  }
+
+  .lg-price__table .lg-price__plan.is-featured .lg-price__docs,
+  .lg-price__table .lg-price__plan.is-featured .lg-price__per {
+    color: var(--lg-bordo-soft);
+  }
+
+  .lg-price__table tfoot .is-featured {
+    border-radius: 0 0 var(--lg-radius) var(--lg-radius);
+    border-bottom-color: transparent;
+  }
+
+  .lg-price__badge {
+    position: absolute;
+    bottom: 100%;
+    left: 1rem;
+    padding: 0.5rem 0.875rem 0.4rem;
+    border-radius: 10px 10px 0 0;
+    background: var(--lg-manila);
+    color: var(--lg-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lg-price__yes :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-inline: auto;
+    color: var(--lg-bordo);
+    vertical-align: middle;
+  }
+
+  .lg-price__no span[aria-hidden] {
+    display: inline-block;
+    width: 0.875rem;
+    height: 1.5px;
+    background: var(--lg-manila-deep);
+    vertical-align: middle;
+  }
+
+  .lg-price__table tfoot td {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0;
+  }
+
+  .lg-price__table tfoot .lg-btn {
+    justify-content: center;
+  }
+
+  .lg-price__foot {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+
+  .lg-price__extras-title {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+
+  .lg-price__extras ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-price__extras li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Kropki prowadzące jak w cenniku na papierze. */
+  .lg-price__leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1.5px dotted var(--lg-manila-deep);
+    transform: translateY(-0.25rem);
+  }
+
+  .lg-price__extras strong {
+    white-space: nowrap;
+  }
+
+  .lg-price__note {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    max-width: 38rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .lg-price__table tbody th,
+    .lg-price__corner,
+    .lg-price__table tfoot td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--lg-sheet);
+      min-width: 9rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .lg-price__head {
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .lg-price__foot {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+</style>

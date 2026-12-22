@@ -1,0 +1,165 @@
+---
+// Strona usługi: dwie przekładki obok siebie. Lewa mówi, co robi biuro, prawa, czego biuro
+// potrzebuje od klienta, żeby pierwszy miesiąc poszedł bez dopytywania.
+import { noOrphans } from '@/utils/typography';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Group {
+  title: string;
+  intro: string;
+  items: { title: string; body: string }[];
+}
+
+interface Props {
+  weDo: Group;
+  youProvide: Group;
+}
+
+const { weDo, youProvide } = Astro.props;
+---
+
+<div class="lg-scope">
+  <section class="lg-scope__col lg-scope__col--do" aria-labelledby="lg-scope-do">
+    <span class="lg-scope__tab" aria-hidden="true"></span>
+    <div class="lg-scope__paper">
+      <h2 id="lg-scope-do" class="lg-h3">{noOrphans(weDo.title)}</h2>
+      <p class="lg-scope__intro">{noOrphans(weDo.intro)}</p>
+      <ul>
+        {weDo.items.map((item) => (
+          <li>
+            <LedgerIcon name="check" />
+            <div>
+              <strong>{item.title}</strong>
+              <p>{noOrphans(item.body)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lg-scope__col lg-scope__col--you" aria-labelledby="lg-scope-you">
+    <span class="lg-scope__tab" aria-hidden="true"></span>
+    <div class="lg-scope__paper">
+      <h2 id="lg-scope-you" class="lg-h3">{noOrphans(youProvide.title)}</h2>
+      <p class="lg-scope__intro">{noOrphans(youProvide.intro)}</p>
+      <ol>
+        {youProvide.items.map((item) => (
+          <li>
+            <LedgerIcon name="doc" />
+            <div>
+              <strong>{item.title}</strong>
+              <p>{noOrphans(item.body)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</div>
+
+<style>
+  .lg-scope {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem 1.5rem;
+  }
+
+  .lg-scope__col {
+    position: relative;
+    display: grid;
+    padding-top: 1rem;
+  }
+
+  .lg-scope__tab {
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    width: 5.5rem;
+    height: 1rem;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .lg-scope__col--do .lg-scope__tab {
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+  }
+
+  .lg-scope__col--you .lg-scope__tab {
+    left: auto;
+    right: 2rem;
+    background: var(--lg-manila);
+    color: var(--lg-ink);
+  }
+
+  .lg-scope__paper {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-radius: var(--lg-radius-sheet);
+    background: var(--lg-sheet);
+    box-shadow: 0 0 0 1px var(--lg-rule);
+  }
+
+  .lg-scope__col--you .lg-scope__paper {
+    background: var(--lg-bone-2);
+    box-shadow: none;
+  }
+
+  .lg-scope__intro {
+    margin: 0 0 0.5rem;
+    color: var(--lg-muted);
+  }
+
+  .lg-scope ul,
+  .lg-scope ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-scope li {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1.125rem 0;
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-scope__col--you li {
+    border-top-color: var(--lg-manila);
+  }
+
+  .lg-scope li > :global(svg) {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.125rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-scope li strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .lg-scope li p {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 64rem) {
+    .lg-scope {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    /* Prawa przekładka wsunięta niżej, jak druga kartka w segregatorze. */
+    .lg-scope__col--you {
+      margin-top: 4rem;
+    }
+  }
+</style>

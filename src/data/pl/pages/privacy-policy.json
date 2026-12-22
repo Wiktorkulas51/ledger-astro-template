@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Polityka prywatności",
+    "description": "Jak Ledger Biuro Rachunkowe w Bydgoszczy przetwarza dane osobowe przesyłane przez tę stronę."
+  },
+  "label": "Prywatność",
+  "tagline": "Prawne",
+  "title": "Polityka prywatności.",
+  "lead": "Ta strona wyjaśnia, jakie dane osobowe przetwarza Ledger Biuro Rachunkowe sp. z o.o., gdy korzystasz z witryny, i jakie masz prawa.",
+  "sections": [
+    {
+      "heading": "Administrator danych",
+      "body": "Administratorem jest Ledger Biuro Rachunkowe sp. z o.o., ul. Gdańska 47/3, 85-005 Bydgoszcz. Kontakt: biuro@ledger-bydgoszcz.pl."
+    },
+    {
+      "heading": "Jakie dane zbieramy",
+      "body": "Gdy wysyłasz zapytanie przez formularz, zbieramy imię i nazwisko, adres e-mail, numer telefonu, formę działalności i treść wiadomości. Serwer zapisuje standardowe dane techniczne, które rejestruje każda strona."
+    },
+    {
+      "heading": "Po co i jak długo",
+      "body": "Dane wykorzystujemy do odpowiedzi na zapytanie i przygotowania wyceny. Zapytania przechowujemy do 12 miesięcy. Jeśli zostaniesz klientem, dane przechowujemy tak długo, jak wymaga tego prawo księgowe."
+    },
+    {
+      "heading": "Pliki cookies",
+      "body": "Strona używa niezbędnych plików cookies, aby zapamiętać Twoją zgodę. Narzędzia analityczne działają dopiero po Twojej akceptacji."
+    },
+    {
+      "heading": "Twoje prawa",
+      "body": "Możesz żądać dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, a także sprzeciwić się przetwarzaniu opartemu na naszym prawnie uzasadnionym interesie. Napisz na adres podany wyżej."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Wycena w ciągu 24 godzin",
+  "description": "Napisz, jaka jest Twoja forma działalności i ile dokumentów miesięcznie przetwarzasz, a przygotujemy dla Ciebie stałą cenę miesięczną.",
+  "details": {
+    "address": "ul. Gdańska 47/3, 85-005 Bydgoszcz",
+    "phone": "+48 52 345 67 80",
+    "email": "biuro@ledger-bydgoszcz.pl",
+    "hours": "Poniedziałek do piątku, 8:00 do 16:00"
+  },
+  "consent": {
+    "before": "Wysłanie formularza oznacza zgodę na kontakt i zapoznanie się z",
+    "linkLabel": "polityką prywatności",
+    "after": ".",
+    "href": "/privacy-policy/"
+  }
+}

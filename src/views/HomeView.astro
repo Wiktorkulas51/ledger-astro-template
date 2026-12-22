@@ -1,0 +1,27 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/global.css';
+import LedgerHero from '@components/ledger/LedgerHero.astro';
+import Audiences from '@components/ledger/Audiences.astro';
+import Pricing from '@components/ledger/Pricing.astro';
+import TaxCalendar from '@components/ledger/TaxCalendar.astro';
+import SwitchSteps from '@components/ledger/SwitchSteps.astro';
+import Team from '@components/ledger/Team.astro';
+import Reviews from '@components/ledger/Reviews.astro';
+import Faq from '@components/ledger/Faq.astro';
+import ContactBlock from '@components/ledger/ContactBlock.astro';
+---
+
+<Layout footerJoined>
+  <LedgerHero />
+  <div class="lg-stack">
+    <Audiences index={0} />
+    <Pricing index={1} />
+    <TaxCalendar index={2} />
+    <SwitchSteps index={3} />
+    <Team index={4} />
+    <Reviews index={5} />
+    <Faq index={6} />
+  </div>
+  <ContactBlock index={7} />
+</Layout>

@@ -1,0 +1,365 @@
+---
+// Hero: hasło po lewej, po prawej zdjęcie księgowej i stos dokumentów z najbliższym terminem na wierzchu.
+// Stos rozsuwa się raz przy wejściu. Liczba dni do terminu liczy się w przeglądarce z dzisiejszej daty.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import LedgerIcon from './LedgerIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { hero } = getContent(locale);
+// Kolejność w stosie: pierwszy dokument z danych leży na wierzchu.
+const docs = hero.documents.map((doc, index) => ({
+  ...doc,
+  day: doc.statusPending ? Number(doc.detail.match(/\d{1,2}/)?.[0] ?? 0) : 0,
+  layer: index,
+}));
+const [top, ...rest] = docs;
+// Angielski termin z liczebnikiem porządkowym (25th), polski z kropką (25.).
+const ordinal = (n: number) => locale === 'en' ? `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]}` : `${n}.`;
+---
+
+<section class="lg-hero lg-ruled" aria-labelledby="lg-hero-title" data-lg-hero>
+  <div class="lg-hero__inner">
+    <div class="lg-hero__copy">
+      <h1 id="lg-hero-title" class="lg-display">{noOrphans(hero.title)}</h1>
+      <p class="lg-lead">{noOrphans(hero.description)}</p>
+      <div class="lg-hero__ctas">
+        <a class="lg-btn" href={hero.primaryCta.href}>
+          <span>{hero.primaryCta.label}</span>
+          <span class="lg-btn__dot"><LedgerIcon name="arrow" /></span>
+        </a>
+        <a class="lg-btn lg-btn--outline" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+      <ul class="lg-hero__facts">
+        {hero.facts.map((fact) => (
+          <li>
+            <LedgerIcon name="check" />
+            <span>{noOrphans(fact)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg-hero__desk">
+      <figure class="lg-hero__photo">
+        <img src={hero.image.src} alt={hero.image.alt} width="1122" height="1402" fetchpriority="high" />
+        <figcaption class="lg-hero__rating">
+          <LedgerIcon name="star" />
+          <strong class="lg-num">{hero.rating.score}</strong>
+          <span>{hero.rating.label}</span>
+        </figcaption>
+      </figure>
+
+      <div class="lg-docs" aria-hidden="true">
+        {rest.reverse().map((doc) => (
+          <div class={`lg-doc lg-doc--${doc.layer}`}>
+            <div class="lg-doc__head">
+              <LedgerIcon name="doc" />
+              <span class:list={['lg-status', doc.statusPending ? 'lg-status--pending' : 'lg-status--done']}>
+                {!doc.statusPending && <LedgerIcon name="stamp" />}
+                {doc.status}
+              </span>
+            </div>
+            <p class="lg-doc__title">{doc.title}</p>
+            <p class="lg-doc__detail">{doc.detail}</p>
+            <span class="lg-doc__lines"></span>
+          </div>
+        ))}
+        <div class="lg-doc lg-doc--0 lg-doc--top" data-lg-deadline={top.day}>
+          <div class="lg-doc__head">
+            <span class="lg-chip lg-num">{t('ledger.dueBy').replace('{day}', ordinal(top.day))}</span>
+            <span class="lg-status lg-status--pending">{top.status}</span>
+          </div>
+          <p class="lg-doc__title">{top.title}</p>
+          <div class="lg-doc__due">
+            <span class="lg-doc__day lg-num" data-lg-deadline-day>{top.day}</span>
+            <span class="lg-doc__count" data-lg-deadline-count data-one={t('ledger.inOneDay')} data-many={t('ledger.inDays')} data-today={t('ledger.today')}>{top.detail}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Najbliższy termin: ten sam dzień w bieżącym miesiącu albo w następnym, jeśli już minął.
+  const update = () => {
+    document.querySelectorAll<HTMLElement>('[data-lg-deadline]').forEach((doc) => {
+      const day = Number(doc.dataset.lgDeadline);
+      const count = doc.querySelector<HTMLElement>('[data-lg-deadline-count]');
+      if (!day || !count) return;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let due = new Date(today.getFullYear(), today.getMonth(), day);
+      if (due < today) due = new Date(today.getFullYear(), today.getMonth() + 1, day);
+      const days = Math.round((due.getTime() - today.getTime()) / 86400000);
+      // Miesiąc z formatu daty, żeby po polsku był w dopełniaczu („25 października”).
+      const parts = new Intl.DateTimeFormat(document.documentElement.lang, { day: 'numeric', month: 'long' }).formatToParts(due);
+      const month = parts.find((part) => part.type === 'month')?.value ?? '';
+      const label = days === 0 ? count.dataset.today : days === 1 ? count.dataset.one : count.dataset.many?.replace('{n}', String(days));
+      count.innerHTML = `<b>${month}</b><span>${label ?? ''}</span>`;
+    });
+  };
+  update();
+  document.addEventListener('astro:page-load', update);
+</script>
+
+<style>
+  .lg-hero {
+    position: relative;
+    overflow: hidden;
+    /* Rubryki gasną w prawo, żeby nie walczyły ze zdjęciem. */
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  }
+
+  .lg-hero__inner {
+    display: grid;
+    gap: 3rem;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--lg-gutter) clamp(4rem, 8vw, 6.5rem) calc(var(--lg-gutter) + 5rem);
+  }
+
+  .lg-hero__copy {
+    display: grid;
+    align-content: center;
+    gap: 1.75rem;
+    min-width: 0;
+  }
+
+  .lg-hero__copy .lg-display {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem);
+  }
+
+  .lg-hero__copy .lg-lead {
+    max-width: 31rem;
+  }
+
+  .lg-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .lg-hero__facts {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-hero__facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .lg-hero__facts :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-hero__desk {
+    position: relative;
+    min-width: 0;
+  }
+
+  .lg-hero__photo {
+    position: relative;
+    margin: 0 0 0 auto;
+    width: min(100%, 34rem);
+    aspect-ratio: 4 / 5;
+    border-radius: var(--lg-radius-sheet);
+    overflow: hidden;
+    background: var(--lg-bone-2);
+  }
+
+  .lg-hero__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+
+  .lg-hero__rating {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.625rem 1rem;
+    border-radius: 999px;
+    background: var(--lg-sheet);
+    font-size: 0.8125rem;
+    color: var(--lg-muted);
+  }
+
+  .lg-hero__rating :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-hero__rating strong {
+    color: var(--lg-ink);
+    font: 500 1.125rem/1 var(--lg-font-display);
+  }
+
+  /* Stos dokumentów */
+  .lg-docs {
+    position: absolute;
+    left: 0;
+    bottom: 12%;
+    width: min(62%, 19rem);
+    aspect-ratio: 3 / 3.4;
+  }
+
+  .lg-doc {
+    --rot: 0deg;
+    --x: 0;
+    --y: 0;
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.125rem 1.25rem 1.25rem;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-sheet);
+    box-shadow: 0 0 0 1px var(--lg-rule), var(--lg-shadow-doc);
+    transform: translate(var(--x), var(--y)) rotate(var(--rot));
+  }
+
+  .lg-doc--2 { --rot: -6deg; --x: -10%; --y: -80%; }
+  .lg-doc--1 { --rot: 4deg; --x: 30%; --y: -46%; }
+  .lg-doc--0 { --rot: -2deg; --x: -4%; --y: 0%; }
+
+  .lg-doc__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .lg-doc__head > :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--lg-muted);
+  }
+
+  .lg-doc__title {
+    margin: 0.25rem 0 0;
+    font: 500 1.1875rem/1.2 var(--lg-font-display);
+    font-variation-settings: 'opsz' 24;
+  }
+
+  .lg-doc__detail {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .lg-doc__lines {
+    display: block;
+    height: 2.5rem;
+    margin-top: 0.25rem;
+    background: repeating-linear-gradient(to bottom, var(--lg-rule) 0 1px, transparent 1px 0.625rem);
+  }
+
+  .lg-doc--top {
+    gap: 0.625rem;
+    box-shadow: 0 0 0 1px var(--lg-rule), 0 28px 50px -24px rgb(60 32 20 / 0.45);
+  }
+
+  .lg-doc__due {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-doc__day {
+    color: var(--lg-bordo);
+    font: 400 4.25rem/0.8 var(--lg-font-display);
+    font-variation-settings: 'opsz' 72;
+    letter-spacing: -0.04em;
+  }
+
+  .lg-doc__count {
+    display: grid;
+    gap: 0.125rem;
+    padding-bottom: 0.125rem;
+    color: var(--lg-muted);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .lg-doc__count :global(b) {
+    color: var(--lg-ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 40rem) {
+    .lg-hero__inner {
+      padding-left: var(--lg-gutter);
+    }
+
+    .lg-docs {
+      bottom: -1.5rem;
+      left: -0.25rem;
+      width: 68%;
+    }
+
+    .lg-doc--2 {
+      display: none;
+    }
+
+    .lg-doc--1 { --x: 6%; --y: -30%; }
+
+    /* Why: on phones the document stack covers the bottom of the photo, so the rating moved to the free top corner. */
+    .lg-hero__rating {
+      top: 1rem;
+      right: 1rem;
+      bottom: auto;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .lg-hero__photo {
+      width: 72%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-hero__inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .lg-docs {
+      left: 0;
+      bottom: 8%;
+    }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-doc {
+      animation: none;
+    }
+  }
+</style>

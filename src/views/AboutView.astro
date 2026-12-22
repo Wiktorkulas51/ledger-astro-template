@@ -1,0 +1,245 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PageHead from '@components/ledger/PageHead.astro';
+import Sheet from '@components/ledger/Sheet.astro';
+import Team from '@components/ledger/Team.astro';
+import ContactBlock from '@components/ledger/ContactBlock.astro';
+import LedgerIcon from '@components/ledger/LedgerIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { aboutPage: page } = getContent(locale);
+---
+
+<Layout title={page.seo.title} description={page.seo.description} footerJoined>
+  <PageHead label={page.label} title={page.title} lead={page.lead} cta={page.cta}>
+    <figure slot="aside" class="lg-about-photo">
+      <img src="/images/demo/office-1.webp" alt={page.heroImage?.alt ?? ""} width="1536" height="1024" fetchpriority="high" />
+      {page.heroImage?.note && <figcaption>{page.heroImage.note}</figcaption>}
+    </figure>
+  </PageHead>
+
+  <div class="lg-stack">
+    <Sheet id="historia" tab={t('ledger.tab.history')} tone="bordo" index={0}>
+      <h2 class="sr-only">{t('ledger.tab.history')}</h2>
+      <ol class="lg-years">
+        {page.milestones.map((item) => (
+          <li>
+            <span class="lg-years__year lg-num">{item.year}</span>
+            <p>{noOrphans(item.text)}</p>
+          </li>
+        ))}
+      </ol>
+    </Sheet>
+
+    <Sheet id="biuro" tab={t('ledger.tab.office')} tone="manila" index={1}>
+      <div class="lg-office">
+        <ul class="lg-office__values">
+          {page.values.map((value) => (
+            <li>
+              <h2 class="lg-h3">{noOrphans(value.title)}</h2>
+              <p>{noOrphans(value.body)}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="lg-office__docs">
+          <article class="lg-office__place">
+            <figure>
+              <img src="/images/demo/office-2.webp" alt="" width="1536" height="1024" loading="lazy" />
+            </figure>
+            <h2 class="lg-h3">{noOrphans(page.office.title)}</h2>
+            <p>{noOrphans(page.office.body)}</p>
+          </article>
+          <article class="lg-office__policy">
+            <LedgerIcon name="stamp" />
+            <h2 class="lg-h3">{noOrphans(page.insurance.title)}</h2>
+            <p>{noOrphans(page.insurance.body)}</p>
+          </article>
+        </div>
+      </div>
+    </Sheet>
+
+    <Team index={2} />
+  </div>
+  <ContactBlock index={3} />
+</Layout>
+
+<style>
+  .lg-about-photo {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+  }
+
+  .lg-about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lg-about-photo figcaption {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    background: var(--lg-sheet);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* Oś lat jak rubryka w księdze: rok nad linią, opis pod nią. */
+  .lg-years {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-years li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem 0 1.5rem 1.75rem;
+    border-left: 1.5px solid var(--lg-rule);
+  }
+
+  .lg-years li::before {
+    content: '';
+    position: absolute;
+    left: -0.4375rem;
+    top: 2.125rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--lg-bordo);
+    transform: rotate(45deg);
+  }
+
+  .lg-years__year {
+    color: var(--lg-bordo);
+    font: 400 clamp(2.5rem, 2rem + 1.6vw, 3.5rem)/1 var(--lg-font-display);
+    font-variation-settings: 'opsz' 60;
+    letter-spacing: -0.03em;
+  }
+
+  .lg-years p {
+    margin: 0;
+    max-width: 30ch;
+    color: var(--lg-muted);
+    line-height: 1.6;
+  }
+
+  .lg-office {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .lg-office__values {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-office__values li {
+    display: grid;
+    gap: 0.625rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-office__values li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lg-office__values p,
+  .lg-office__docs p {
+    margin: 0;
+    color: var(--lg-muted);
+    line-height: 1.6;
+  }
+
+  .lg-office__docs {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .lg-office__place,
+  .lg-office__policy {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--lg-radius);
+    background: var(--lg-bone);
+  }
+
+  .lg-office__place figure {
+    margin: -0.875rem -0.875rem 0.5rem;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--lg-radius-sm);
+    overflow: hidden;
+  }
+
+  .lg-office__place img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lg-office__policy {
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+  }
+
+  .lg-office__policy p {
+    color: var(--lg-bordo-soft);
+  }
+
+  .lg-office__policy > :global(svg) {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .lg-years {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .lg-years li {
+      padding: 2.5rem 0 0;
+      border-left: 0;
+      border-top: 1.5px solid var(--lg-rule);
+    }
+
+    .lg-years li::before {
+      left: 0;
+      top: -0.4375rem;
+    }
+
+    .lg-office {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+    }
+
+    .lg-office__docs {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+
+    .lg-office__policy {
+      margin-top: 3rem;
+    }
+  }
+</style>

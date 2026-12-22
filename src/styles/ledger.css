@@ -1,0 +1,316 @@
+/* Ledger: tokeny i wspólne klocki. Strona to segregator: karty na kości z języczkami przekładek. */
+
+:root {
+  --lg-bordo: #7a1f2b;
+  --lg-bordo-deep: #5c1520;
+  --lg-bordo-soft: #efdfdc;
+  --lg-bone: #f6f1e7;
+  --lg-bone-2: #eee6d6;
+  --lg-sheet: #fffcf6;
+  --lg-manila: #e2d3b5;
+  --lg-manila-deep: #cdb98f;
+  --lg-rule: #e6dccb;
+  --lg-ink: #1e1f24;
+  --lg-ink-2: #2a2b32;
+  --lg-ink-line: #3a3b43;
+  --lg-muted: #6b6359;
+  --lg-on-ink: #f6f1e7;
+  --lg-on-ink-muted: #b4ab9d;
+  --lg-bordo-on-ink: #e4a7ae;
+
+  --lg-font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --lg-font-body: 'IBM Plex Sans Variable', 'Segoe UI', sans-serif;
+
+  --lg-radius-sheet: 28px;
+  --lg-radius: 14px;
+  --lg-radius-sm: 10px;
+  --lg-gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --lg-tab-rail: 0px;
+  --lg-bar-h: 4.75rem;
+  --lg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --lg-shadow-doc: 0 1px 0 rgb(30 31 36 / 0.04), 0 18px 40px -22px rgb(60 32 20 / 0.35);
+}
+
+@media (min-width: 75rem) {
+  :root {
+    /* Miejsce przy prawej krawędzi na języczki przekładek. */
+    --lg-tab-rail: 2.75rem;
+  }
+}
+
+html {
+  background: var(--lg-bone);
+  scroll-padding-top: calc(var(--lg-bar-h) + 1rem);
+}
+
+body.lg-page {
+  background: var(--lg-bone);
+  color: var(--lg-ink);
+  font-family: var(--lg-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lg-page ::selection {
+  background: var(--lg-bordo);
+  color: var(--lg-sheet);
+}
+
+.lg-page :focus-visible {
+  outline: 2px solid var(--lg-bordo);
+  outline-offset: 3px;
+}
+
+.lg-on-ink :focus-visible {
+  outline-color: var(--lg-bordo-on-ink);
+}
+
+/* Typografia */
+.lg-display,
+.lg-h2,
+.lg-h3 {
+  margin: 0;
+  font-family: var(--lg-font-display);
+  font-weight: 450;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.lg-display {
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 72;
+}
+
+.lg-h2 {
+  font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 60;
+}
+
+.lg-h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 24;
+}
+
+.lg-lead {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--lg-muted);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.lg-on-ink .lg-lead {
+  color: var(--lg-on-ink-muted);
+}
+
+.lg-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Przyciski: okrągłe, strzałka w kole, jeden język ruchu. */
+.lg-btn {
+  --btn-bg: var(--lg-bordo);
+  --btn-fg: var(--lg-sheet);
+  --btn-dot-bg: var(--lg-sheet);
+  --btn-dot-fg: var(--lg-bordo);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1rem/1 var(--lg-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.35s var(--lg-ease), color 0.35s var(--lg-ease), box-shadow 0.35s var(--lg-ease);
+}
+
+.lg-btn__dot {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--btn-dot-bg);
+  color: var(--btn-dot-fg);
+  transition: transform 0.45s var(--lg-ease);
+}
+
+.lg-btn__dot svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.lg-btn:hover {
+  --btn-bg: var(--lg-bordo-deep);
+}
+
+.lg-btn:hover .lg-btn__dot {
+  transform: rotate(-45deg);
+}
+
+.lg-btn--ink {
+  --btn-bg: var(--lg-ink);
+  --btn-fg: var(--lg-on-ink);
+  --btn-dot-bg: var(--lg-bone);
+  --btn-dot-fg: var(--lg-ink);
+}
+
+.lg-btn--ink:hover {
+  --btn-bg: var(--lg-bordo);
+}
+
+.lg-btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--lg-ink);
+  padding: 0 1.375rem;
+  box-shadow: inset 0 0 0 1.5px var(--lg-ink);
+}
+
+.lg-btn--outline:hover {
+  --btn-bg: var(--lg-ink);
+  --btn-fg: var(--lg-on-ink);
+}
+
+.lg-btn--sm {
+  min-height: 2.75rem;
+  padding-left: 1.125rem;
+  font-size: 0.9375rem;
+}
+
+.lg-btn--sm.lg-btn--outline {
+  padding: 0 1.125rem;
+}
+
+.lg-btn--sm .lg-btn__dot {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+.lg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--lg-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lg-manila-deep);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.3s var(--lg-ease), color 0.3s var(--lg-ease);
+}
+
+.lg-link svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.45s var(--lg-ease);
+}
+
+.lg-link:hover {
+  color: var(--lg-bordo);
+  text-decoration-color: currentColor;
+}
+
+.lg-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Chipy terminów i znaczniki statusu */
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: var(--lg-bordo-soft);
+  color: var(--lg-bordo-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lg-chip--manila {
+  background: var(--lg-manila);
+  color: var(--lg-ink);
+}
+
+.lg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lg-status svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lg-status--done {
+  color: var(--lg-muted);
+}
+
+.lg-status--pending {
+  color: var(--lg-bordo);
+}
+
+/* Rubryki: cienkie linie jak w księdze, tylko w tle hero i nagłówków podstron. */
+.lg-ruled {
+  background-image:
+    linear-gradient(to right, transparent calc(var(--lg-gutter) + 3.5rem), rgb(122 31 43 / 0.16) calc(var(--lg-gutter) + 3.5rem), rgb(122 31 43 / 0.16) calc(var(--lg-gutter) + 3.5rem + 1px), transparent calc(var(--lg-gutter) + 3.5rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 2.25rem, var(--lg-rule) 2.25rem calc(2.25rem + 1px));
+}
+
+/* Na telefonie tekst zaczyna się przy krawędzi, więc pionowa linia marginesu by go przecinała. */
+@media (max-width: 40rem) {
+  .lg-ruled {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 2.25rem, var(--lg-rule) 2.25rem calc(2.25rem + 1px));
+  }
+}
+
+/* Siatka i kontener */
+.lg-wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--lg-gutter);
+}
+
+.lg-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  padding: 0 calc(var(--lg-gutter) * 0.5 + var(--lg-tab-rail)) 0 calc(var(--lg-gutter) * 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-btn,
+  .lg-btn__dot,
+  .lg-link,
+  .lg-link svg {
+    transition: none;
+  }
+
+  .lg-btn:hover .lg-btn__dot,
+  .lg-link:hover svg {
+    transform: none;
+  }
+}

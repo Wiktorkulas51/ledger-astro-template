@@ -1,0 +1,14 @@
+{
+  "title": "Lokalne biuro, które odbiera telefon",
+  "description": "Prowadzimy księgi w tej samej kamienicy przy ul. Gdańskiej od 2009 roku. Klienci dzwonią do nas, spotykają się z nami osobiście i wiedzą, kto pracuje nad ich sprawami.",
+  "image": {
+    "src": "/images/demo/meeting-1.webp",
+    "alt": "Spotkanie z klientem przy stole z dokumentami",
+    "placeholder": "Spotkanie z klientem przy stole z dokumentami."
+  },
+  "stats": [
+    { "value": "17", "label": "lat na rynku" },
+    { "value": "240", "label": "klientów na pakietach miesięcznych" },
+    { "value": "24 h", "label": "do stałej wyceny" }
+  ]
+}

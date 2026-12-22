@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Terms of Service for this website | Ledger Biuro Rachunkowe",
+    "description": "Terms of use for this website and the rules for requesting a quote from Ledger Biuro Rachunkowe, including quote validity and how agreements are signed."
+  },
+  "label": "Terms",
+  "tagline": "Legal",
+  "title": "Terms of Service.",
+  "lead": "These terms cover the use of this website and the quote request process. The service agreement is signed separately with each client.",
+  "sections": [
+    {
+      "heading": "Using the website",
+      "body": "The website presents our services and lets you request a quote. The information on the site is general and does not replace an individual consultation."
+    },
+    {
+      "heading": "Quotes",
+      "body": "A quote is prepared after a short conversation and is based on the number of documents and the form of business you give us. It is valid for 30 days unless the agreement says otherwise."
+    },
+    {
+      "heading": "Agreement and fees",
+      "body": "We work under a written agreement for an indefinite period with one month of notice. Prices are net, and any extra cost is listed in the price list before the agreement is signed."
+    },
+    {
+      "heading": "Liability",
+      "body": "We carry professional liability insurance of up to EUR 500,000 per claim. The policy is available before the agreement is signed."
+    },
+    {
+      "heading": "Changes",
+      "body": "We may update these terms. The current version is always published on this page."
+    }
+  ]
+}

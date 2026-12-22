@@ -1,0 +1,34 @@
+{
+  "title": "Questions we hear most often",
+  "description": "If your question is not here, ask us when you request a quote.",
+  "items": [
+    {
+      "question": "How much does it cost?",
+      "answer": "The price depends on the number of documents a month and your form of business. The lowest plan is PLN 290 net for up to 20 documents. The full list is in the pricing section."
+    },
+    {
+      "question": "What counts as a document?",
+      "answer": "One invoice, receipt, bank line or ZUS notice that we book. We count documents per month, so you know the price before you start."
+    },
+    {
+      "question": "Can you take over our books from another office?",
+      "answer": "Yes. We take over the ledger, the tax and ZUS accounts and the open items, and we agree the handover date in advance."
+    },
+    {
+      "question": "Who is liable if a mistake is made?",
+      "answer": "We carry professional liability insurance of up to EUR 500,000. You can see the policy before you sign the agreement."
+    },
+    {
+      "question": "How do I send you documents?",
+      "answer": "By e-mail, as a photo from your phone or through a shared folder. Most sole traders send everything once a month."
+    },
+    {
+      "question": "What if the tax office or ZUS sends an inspection notice?",
+      "answer": "We read the notice, explain what it asks for and prepare the answer with you. If your plan includes support during an inspection, we attend the meetings as well."
+    },
+    {
+      "question": "Is there a contract, and how do I end it?",
+      "answer": "Yes, a simple agreement for an indefinite period. You can end it with one month of notice, and we hand over all records on request."
+    }
+  ]
+}

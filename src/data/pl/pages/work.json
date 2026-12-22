@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Historie klientów",
+    "description": "Firmy, które przeniosły księgowość do Ledger. Problem, zrobiona praca i wynik w liczbach."
+  },
+  "label": "Historie klientów",
+  "heroImage": {
+    "alt": "Biuro z oknem na ulicę"
+  },
+  "tagline": "Historie klientów",
+  "title": "Zmienili biuro i dotrzymali terminów.",
+  "lead": "Cztery firmy z Bydgoszczy i okolic, które przeszły do nas. Problem, co zrobiliśmy i wynik w liczbach.",
+  "stories": [
+    {
+      "company": "Warsztat stolarski",
+      "industry": "JDG",
+      "since": "Klient od 2023",
+      "problem": "Faktury były opłacane na dwa konta, a zawiadomienia ZUS przychodziły z opóźnieniem.",
+      "action": "Przejęliśmy dokumenty w jeden weekend, połączyliśmy oba konta i uruchomiliśmy miesięczny raport.",
+      "result": "Miesięczne zamknięcie skróciło się z 9 do 3 dni, a w 2025 roku nie przegapiono żadnego zawiadomienia ZUS.",
+      "figure": "3 dni",
+      "figureLabel": "zamknięcie miesiąca, wcześniej 9"
+    },
+    {
+      "company": "Gabinet medyczny",
+      "industry": "Spółka",
+      "since": "Klient od 2024",
+      "problem": "Poprzednie biuro przegapiło termin JPK_V7M i przyszło zawiadomienie o karze.",
+      "action": "Złożyliśmy korektę, uruchomiliśmy kalendarz terminów i sprawdzaliśmy każdą deklarację VAT przed złożeniem.",
+      "result": "Brak kar przez ostatnie 12 miesięcy, a raport miesięczny przychodzi do 5. dnia.",
+      "figure": "0 kar",
+      "figureLabel": "w ostatnich 12 miesiącach"
+    },
+    {
+      "company": "Sklep internetowy",
+      "industry": "JDG",
+      "since": "Klient od 2024",
+      "problem": "Tysiące wypłat z marketplace'ów i zwrotów bez jasnego uzgodnienia.",
+      "action": "Automatycznie dopasowaliśmy wypłaty do faktur i dodaliśmy miesięczną kontrolę VAT.",
+      "result": "Uzgadnianie skróciło się z dwóch dni do dwóch godzin w miesiącu.",
+      "figure": "2 godz.",
+      "figureLabel": "miesięcznie, wcześniej 2 dni"
+    },
+    {
+      "company": "Pracownia architektoniczna",
+      "industry": "Spółka, 6 pracowników",
+      "since": "Klient od 2022",
+      "problem": "Płace i umowy prowadziły trzy osoby w dwóch biurach.",
+      "action": "Przenieśliśmy płace i umowy w jedno miejsce i uruchomiliśmy wspólny kalendarz dla wszystkich pracowników.",
+      "result": "Płace są gotowe do 5. dnia, a firma oszczędza 14 godzin pracy wewnętrznej każdego miesiąca.",
+      "figure": "14 godz.",
+      "figureLabel": "pracy wewnętrznej miesięcznie mniej"
+    }
+  ],
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

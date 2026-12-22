@@ -1,0 +1,118 @@
+---
+// Karta segregatora: sekcja na kości z języczkiem przekładki. Na szerokim ekranie języczek wystaje
+// z prawej krawędzi i przykleja się na wysokości zależnej od numeru sekcji, więc kolejne języczki
+// stoją schodkowo jak prawdziwe przekładki i razem działają jak boczny spis treści.
+interface Props {
+  id: string;
+  tab: string;
+  tone?: 'bordo' | 'manila' | 'ink';
+  surface?: 'sheet' | 'ink' | 'bone';
+  index?: number;
+  class?: string;
+  labelledby?: string;
+}
+
+const { id, tab, tone = 'bordo', surface = 'sheet', index = 0, class: className, labelledby } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['lg-sheet', `lg-sheet--${surface}`, `lg-sheet--tab-${tone}`, surface === 'ink' && 'lg-on-ink', className]}
+  style={`--i:${index % 5}`}
+  aria-labelledby={labelledby}
+  data-lg-sheet
+>
+  <div class="lg-sheet__rail">
+    <a class="lg-sheet__tab" href={`#${id}`} data-lg-tab>{tab}</a>
+  </div>
+  <div class="lg-sheet__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .lg-sheet {
+    position: relative;
+    border-radius: var(--lg-radius-sheet);
+    background: var(--lg-sheet);
+    box-shadow: 0 0 0 1px var(--lg-rule);
+    scroll-margin-top: calc(var(--lg-bar-h) + 1.5rem);
+  }
+
+  .lg-sheet--ink {
+    background: var(--lg-ink);
+    color: var(--lg-on-ink);
+    box-shadow: none;
+  }
+
+  .lg-sheet--bone {
+    background: var(--lg-bone-2);
+    box-shadow: none;
+  }
+
+  .lg-sheet__body {
+    padding: clamp(2rem, 4.5vw, 4.5rem) clamp(1.25rem, 4.5vw, 4.5rem);
+  }
+
+  .lg-sheet--tab-bordo { --tab-bg: var(--lg-bordo); --tab-fg: var(--lg-sheet); }
+  .lg-sheet--tab-manila { --tab-bg: var(--lg-manila); --tab-fg: var(--lg-ink); }
+  .lg-sheet--tab-ink { --tab-bg: var(--lg-ink); --tab-fg: var(--lg-on-ink); }
+
+  /* Telefon i tablet: języczek wystaje z górnej krawędzi, przesunięty zależnie od sekcji. */
+  .lg-sheet__rail {
+    position: absolute;
+    bottom: 100%;
+    right: calc(1.25rem + var(--i) * 1.75rem);
+  }
+
+  .lg-sheet__tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 0.875rem;
+    border-radius: 10px 10px 0 0;
+    background: var(--tab-bg);
+    color: var(--tab-fg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: padding 0.45s var(--lg-ease), background-color 0.3s var(--lg-ease);
+  }
+
+  @media (min-width: 75rem) {
+    .lg-sheet__rail {
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      right: auto;
+      width: var(--lg-tab-rail);
+    }
+
+    .lg-sheet__tab {
+      position: sticky;
+      top: calc(var(--lg-bar-h) + 1.5rem + var(--i) * 2.5rem);
+      margin-top: calc(2.5rem + var(--i) * 2.5rem);
+      min-height: 0;
+      padding: 1.125rem 0;
+      width: 2.25rem;
+      justify-content: center;
+      border-radius: 0 12px 12px 0;
+      writing-mode: vertical-rl;
+      font-size: 0.875rem;
+    }
+
+    .lg-sheet__tab:hover,
+    .lg-sheet:global(.is-current) .lg-sheet__tab {
+      width: var(--lg-tab-rail);
+      padding-right: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-sheet__tab {
+      transition: none;
+    }
+  }
+</style>

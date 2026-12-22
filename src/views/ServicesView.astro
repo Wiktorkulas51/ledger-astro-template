@@ -1,0 +1,191 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PageHead from '@components/ledger/PageHead.astro';
+import Sheet from '@components/ledger/Sheet.astro';
+import Pricing from '@components/ledger/Pricing.astro';
+import ContactBlock from '@components/ledger/ContactBlock.astro';
+import LedgerIcon from '@components/ledger/LedgerIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { servicesPage: page } = getContent(locale);
+const tones = ['bordo', 'manila', 'ink', 'manila'];
+---
+
+<Layout title={page.seo.title} description={page.seo.description} footerJoined>
+  <PageHead label={page.label} title={page.title} lead={page.lead} cta={page.cta}>
+    <figure slot="aside" class="lg-svcs-photo">
+      <img src="/images/demo/detail-binders.webp" alt={page.heroImage?.alt ?? ""} width="1536" height="1024" fetchpriority="high" />
+    </figure>
+  </PageHead>
+
+  <div class="lg-stack">
+    <Sheet id="uslugi" tab={t('ledger.tab.services')} tone="bordo" index={0}>
+      <ul class="lg-svcs">
+        {page.items.map((item, i) => (
+          <li class={`lg-svcs__item lg-svcs__item--${tones[i % tones.length]}`} style={`--k:${i}`}>
+            <a href={item.href} class="lg-svcs__card">
+              <span class="lg-svcs__tab" aria-hidden="true"></span>
+              <figure>
+                <img src={item.image.src} alt={item.image.alt} width="1536" height="1024" loading="lazy" />
+              </figure>
+              <div class="lg-svcs__text">
+                <h2 class="lg-h3">{noOrphans(item.title)}</h2>
+                <p>{noOrphans(item.body)}</p>
+                <div class="lg-svcs__foot">
+                  <span class="lg-chip lg-num">{item.price}</span>
+                  <span class="lg-svcs__go"><LedgerIcon name="arrow" /></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+    <Pricing index={1} />
+  </div>
+  <ContactBlock index={2} />
+</Layout>
+
+<style>
+  .lg-svcs-photo {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+  }
+
+  .lg-svcs-photo img,
+  .lg-svcs figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lg-svcs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-svcs__item--bordo { --tab: var(--lg-bordo); }
+  .lg-svcs__item--manila { --tab: var(--lg-manila-deep); }
+  .lg-svcs__item--ink { --tab: var(--lg-ink); }
+
+  .lg-svcs__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    border-radius: var(--lg-radius);
+    background: var(--lg-bone);
+    color: var(--lg-ink);
+    text-decoration: none;
+    transition: background-color 0.35s var(--lg-ease);
+  }
+
+  /* Języczek przekładki na górnej krawędzi karty, przesunięty zależnie od pozycji. */
+  .lg-svcs__tab {
+    position: absolute;
+    bottom: 100%;
+    left: calc(1.25rem + var(--k) * 2.5rem);
+    width: 3.5rem;
+    height: 0.625rem;
+    border-radius: 8px 8px 0 0;
+    background: var(--tab);
+    transition: height 0.35s var(--lg-ease);
+  }
+
+  .lg-svcs__card:hover {
+    background: var(--lg-bone-2);
+  }
+
+  .lg-svcs__card:hover .lg-svcs__tab {
+    height: 0.875rem;
+  }
+
+  .lg-svcs figure {
+    margin: 0.625rem 0.625rem 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--lg-radius-sm);
+    overflow: hidden;
+  }
+
+  .lg-svcs__text {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.375rem 1.5rem 1.5rem;
+  }
+
+  .lg-svcs__text p {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lg-svcs__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .lg-svcs__go {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--lg-ink);
+    color: var(--lg-on-ink);
+    transition: transform 0.45s var(--lg-ease), background-color 0.35s var(--lg-ease);
+  }
+
+  .lg-svcs__go :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .lg-svcs__card:hover .lg-svcs__go {
+    background: var(--lg-bordo);
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 48rem) {
+    .lg-svcs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2.25rem;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .lg-svcs__card {
+      grid-template-columns: 0.9fr 1fr;
+    }
+
+    .lg-svcs figure {
+      margin: 0.625rem 0 0.625rem 0.625rem;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-svcs__card,
+    .lg-svcs__tab,
+    .lg-svcs__go {
+      transition: none;
+    }
+
+    .lg-svcs__card:hover .lg-svcs__go {
+      transform: none;
+    }
+  }
+</style>

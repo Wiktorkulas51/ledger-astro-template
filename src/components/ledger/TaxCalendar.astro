@@ -1,0 +1,552 @@
+---
+// WYRÓŻNIK: kalendarz podatkowy. Oś bieżącego miesiąca z terminami, licznik dni do najbliższego
+// terminu i przełącznik formy działalności. Statusy i licznik liczą się w przeglądarce z dzisiejszej
+// daty, a HTML z builda pokazuje te same terminy jako czytelny stan wyjściowy.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { taxCalendar: cal } = getContent(locale);
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+// Terminy z tego samego dnia stoją na osi jedną pinezką z kilkoma skrótami.
+const pinsFor = (deadlines: { day: number; abbr: string }[]) =>
+  [...new Set(deadlines.map((d) => d.day))].map((day) => ({ day, abbrs: deadlines.filter((d) => d.day === day).map((d) => d.abbr) }));
+---
+
+<Sheet id="kalendarz" tab={t('ledger.tab.calendar')} tone="bordo" surface="ink" index={index} labelledby="lg-cal-title">
+  <div class="lg-cal" data-lg-cal data-today={t('ledger.today')} data-one={t('ledger.dayUnit')} data-many={t('ledger.daysUnit')} data-done={cal.statusDone} data-pending={cal.statusPending}>
+    <header class="lg-cal__head">
+      <div class="lg-cal__intro">
+        <h2 id="lg-cal-title" class="lg-h2">{noOrphans(cal.title)}</h2>
+        <p class="lg-lead">{noOrphans(cal.description)}</p>
+      </div>
+      <div class="lg-cal__switch" role="group" aria-label={cal.selectorLabel}>
+        <span class="lg-cal__switch-label">{cal.selectorLabel}</span>
+        <div class="lg-cal__seg" data-lg-seg>
+          <span class="lg-cal__seg-line" aria-hidden="true" data-lg-seg-line></span>
+          {cal.forms.map((form, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-form={form.id}>{form.label}</button>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <div class="lg-cal__body">
+      <div class="lg-cal__counter" aria-live="polite">
+        <p class="lg-cal__counter-label">{cal.counterLabel}</p>
+        <p class="lg-cal__days">
+          <span class="lg-cal__days-num lg-num" data-lg-days>{cal.forms[0].deadlines[0].day}</span>
+          <span class="lg-cal__days-unit" data-lg-days-unit>{cal.counterUnit}</span>
+        </p>
+        <p class="lg-cal__next">
+          <span class="lg-chip lg-num" data-lg-next-date></span>
+          <span data-lg-next-name>{cal.forms[0].deadlines[0].name}</span>
+        </p>
+      </div>
+
+      <div class="lg-cal__month">
+        <p class="lg-cal__month-name" data-lg-month></p>
+        <div class="lg-cal__axis" data-lg-axis style="--len:31">
+          <div class="lg-cal__ticks" aria-hidden="true">
+            {days.map((day) => (
+              <span class:list={['lg-cal__tick', day % 5 === 0 && 'is-major']} data-day={day}>
+                {(day === 1 || day % 5 === 0) && <i class="lg-num">{day}</i>}
+              </span>
+            ))}
+          </div>
+          <span class="lg-cal__today" data-lg-today-pin aria-hidden="true"><b>{t('ledger.today')}</b></span>
+          {cal.forms.map((form, i) => (
+            <div class="lg-cal__pins" data-form-pins={form.id} hidden={i !== 0} aria-hidden="true">
+              {pinsFor(form.deadlines).map((pin) => (
+                <span class="lg-cal__pin" style={`--d:${pin.day}`} data-pin-day={pin.day}>
+                  <span class="lg-cal__pin-abbr">
+                    {pin.abbrs.map((abbr) => <em>{abbr}</em>)}
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {cal.forms.map((form, i) => (
+          <ol class="lg-cal__list" data-form-list={form.id} hidden={i !== 0}>
+            {form.deadlines.map((deadline) => (
+              <li data-day={deadline.day}>
+                <span class="lg-cal__day lg-num">{deadline.day}.</span>
+                <span class="lg-cal__abbr">{deadline.abbr}</span>
+                <span class="lg-cal__what">
+                  <strong>{deadline.name}</strong>
+                  <span>{noOrphans(deadline.description)}</span>
+                </span>
+                <span class="lg-status lg-status--pending" data-status>
+                  <LedgerIcon name="stamp" />
+                  <span>{cal.statusPending}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+    </div>
+  </div>
+</Sheet>
+
+<script>
+  const DAY = 86400000;
+
+  const render = (root: HTMLElement) => {
+    const active = root.querySelector<HTMLButtonElement>('[data-form][aria-pressed="true"]');
+    const formId = active?.dataset.form;
+    if (!formId) return;
+
+    root.querySelectorAll<HTMLElement>('[data-form-list]').forEach((el) => (el.hidden = el.dataset.formList !== formId));
+    root.querySelectorAll<HTMLElement>('[data-form-pins]').forEach((el) => (el.hidden = el.dataset.formPins !== formId));
+
+    const lang = document.documentElement.lang;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const len = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const axis = root.querySelector<HTMLElement>('[data-lg-axis]');
+    axis?.style.setProperty('--len', String(len));
+    axis?.style.setProperty('--today', String(today.getDate()));
+    root.querySelectorAll<HTMLElement>('.lg-cal__tick').forEach((tick) => (tick.hidden = Number(tick.dataset.day) > len));
+
+    const monthName = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(today);
+    const month = root.querySelector('[data-lg-month]');
+    if (month) month.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+    // Terminy z tego miesiąca, które minęły, są złożone; najbliższy to pierwszy przyszły,
+    // a gdy w tym miesiącu nic nie zostało, pierwszy termin następnego miesiąca.
+    const list = root.querySelector<HTMLElement>(`[data-form-list="${formId}"]`);
+    const items = Array.from(list?.querySelectorAll<HTMLLIElement>('li') ?? []);
+    let next: { date: Date; item: HTMLLIElement } | null = null;
+    items.forEach((item) => {
+      const day = Number(item.dataset.day);
+      const done = day < today.getDate();
+      item.classList.toggle('is-done', done);
+      const status = item.querySelector<HTMLElement>('[data-status]');
+      if (status) {
+        status.className = `lg-status ${done ? 'lg-status--done' : 'lg-status--pending'}`;
+        status.querySelector('span')!.textContent = done ? root.dataset.done ?? '' : root.dataset.pending ?? '';
+      }
+      const date = done ? new Date(today.getFullYear(), today.getMonth() + 1, day) : new Date(today.getFullYear(), today.getMonth(), day);
+      if (!next || date < next.date) next = { date, item };
+    });
+    root.querySelectorAll<HTMLElement>(`[data-form-pins="${formId}"] [data-pin-day]`).forEach((pin) => {
+      pin.classList.toggle('is-done', Number(pin.dataset.pinDay) < today.getDate());
+    });
+    items.forEach((item) => item.classList.toggle('is-next', item === next?.item));
+
+    if (!next) return;
+    const { date, item } = next as { date: Date; item: HTMLLIElement };
+    const diff = Math.round((date.getTime() - today.getTime()) / DAY);
+    const num = root.querySelector('[data-lg-days]');
+    const unit = root.querySelector('[data-lg-days-unit]');
+    // On the deadline day the word replaces the number, "0 days" would read like a missed date.
+    if (num) num.textContent = diff === 0 ? root.dataset.today ?? '' : String(diff);
+    if (unit) unit.textContent = diff === 0 ? '' : diff === 1 ? root.dataset.one ?? '' : root.dataset.many ?? '';
+    const nextDate = root.querySelector('[data-lg-next-date]');
+    if (nextDate) nextDate.textContent = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(date);
+    const nextName = root.querySelector('[data-lg-next-name]');
+    if (nextName) nextName.textContent = item.querySelector('strong')?.textContent ?? '';
+  };
+
+  // Magic line pod aktywną formą działalności.
+  const moveLine = (root: HTMLElement) => {
+    const seg = root.querySelector<HTMLElement>('[data-lg-seg]');
+    const line = root.querySelector<HTMLElement>('[data-lg-seg-line]');
+    const active = seg?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!seg || !line || !active) return;
+    line.style.width = `${active.offsetWidth}px`;
+    line.style.height = `${active.offsetHeight}px`;
+    line.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+  };
+
+  const init = () => {
+    document.querySelectorAll<HTMLElement>('[data-lg-cal]').forEach((root) => {
+      if (!root.dataset.ready) {
+        root.dataset.ready = 'true';
+        root.addEventListener('click', (event) => {
+          const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-form]');
+          if (!button) return;
+          root.querySelectorAll<HTMLButtonElement>('[data-form]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          moveLine(root);
+          render(root);
+        });
+        window.addEventListener('resize', () => moveLine(root));
+      }
+      moveLine(root);
+      render(root);
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .lg-cal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lg-cal__head {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .lg-cal__intro {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .lg-cal__intro .lg-h2 {
+    max-width: 16ch;
+  }
+
+  .lg-cal__switch {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .lg-cal__switch-label {
+    color: var(--lg-on-ink-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lg-cal__seg {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.3125rem;
+    border-radius: 1.5rem;
+    background: var(--lg-ink-2);
+  }
+
+  .lg-cal__seg-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: var(--lg-bone);
+    transition: transform 0.5s var(--lg-ease), width 0.5s var(--lg-ease), height 0.5s var(--lg-ease);
+  }
+
+  .lg-cal__seg button {
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lg-on-ink-muted);
+    font: 500 0.9375rem/1.2 var(--lg-font-body);
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.35s var(--lg-ease);
+  }
+
+  .lg-cal__seg button:hover {
+    color: var(--lg-on-ink);
+  }
+
+  .lg-cal__seg button[aria-pressed='true'] {
+    color: var(--lg-ink);
+  }
+
+  .lg-cal__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  /* Licznik: jedyna duża liczba na stronie i jedyny licznik. */
+  .lg-cal__counter {
+    display: grid;
+    align-self: start;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-radius: var(--lg-radius);
+    background: var(--lg-bone);
+    color: var(--lg-ink);
+  }
+
+  .lg-cal__counter-label {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.875rem;
+  }
+
+  .lg-cal__days {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+  }
+
+  .lg-cal__days-num {
+    color: var(--lg-bordo);
+    font: 400 clamp(6rem, 4rem + 7vw, 10rem)/0.8 var(--lg-font-display);
+    font-variation-settings: 'opsz' 72;
+    letter-spacing: -0.05em;
+  }
+
+  .lg-cal__days-unit {
+    font: 450 1.75rem/1 var(--lg-font-display);
+  }
+
+  .lg-cal__next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0.75rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lg-rule);
+    font-weight: 600;
+  }
+
+  .lg-cal__next .lg-chip:empty {
+    display: none;
+  }
+
+  .lg-cal__month {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .lg-cal__month-name {
+    margin: 0;
+    font: 450 1.5rem/1 var(--lg-font-display);
+    min-height: 1.5rem;
+  }
+
+  /* Oś miesiąca: kreski dni, pinezki terminów nad osią i znacznik dzisiejszego dnia. */
+  .lg-cal__axis {
+    position: relative;
+    height: 7.25rem;
+    margin: 0 0.5rem 1.25rem;
+  }
+
+  .lg-cal__ticks {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.25rem;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--lg-ink-line);
+  }
+
+  .lg-cal__tick {
+    position: relative;
+    width: 1px;
+    height: 0.5rem;
+    background: var(--lg-ink-line);
+  }
+
+  .lg-cal__tick.is-major {
+    height: 0.875rem;
+    background: var(--lg-on-ink-muted);
+  }
+
+  .lg-cal__tick i {
+    position: absolute;
+    top: 1.125rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--lg-on-ink-muted);
+    font-size: 0.75rem;
+    font-style: normal;
+  }
+
+  .lg-cal__pin,
+  .lg-cal__today {
+    position: absolute;
+    bottom: 2.25rem;
+    left: calc((var(--d) - 1) / (var(--len) - 1) * 100%);
+    transform: translateX(-50%);
+  }
+
+  .lg-cal__pin {
+    display: grid;
+    justify-items: center;
+  }
+
+  .lg-cal__pin::after {
+    content: '';
+    width: 1px;
+    height: 1.25rem;
+    background: var(--lg-bordo-on-ink);
+  }
+
+  .lg-cal__pin-abbr {
+    display: grid;
+    gap: 0.1875rem;
+    justify-items: center;
+  }
+
+  .lg-cal__pin em {
+    padding: 0.1875rem 0.5rem;
+    border-radius: 6px;
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lg-cal__pin.is-done em {
+    background: var(--lg-ink-2);
+    color: var(--lg-on-ink-muted);
+  }
+
+  .lg-cal__pin.is-done::after {
+    background: var(--lg-ink-line);
+  }
+
+  .lg-cal__today {
+    --d: var(--today, 1);
+    display: grid;
+    justify-items: center;
+    height: 3.25rem;
+    width: 0;
+    border-left: 2px solid var(--lg-bone);
+    bottom: 0;
+  }
+
+  .lg-cal__today b {
+    position: absolute;
+    top: 100%;
+    margin-top: 0.125rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    background: var(--lg-bone);
+    color: var(--lg-ink);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lg-cal__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-cal__list li {
+    display: grid;
+    grid-template-columns: 3rem 4.5rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-top: 1px solid var(--lg-ink-line);
+    transition: opacity 0.3s var(--lg-ease);
+  }
+
+  .lg-cal__list li.is-done {
+    opacity: 0.6;
+  }
+
+  .lg-cal__day {
+    font: 400 1.75rem/1 var(--lg-font-display);
+  }
+
+  .lg-cal__list li.is-next .lg-cal__day {
+    color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-cal__abbr {
+    justify-self: start;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: var(--lg-ink-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lg-cal__what {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .lg-cal__what strong {
+    font-weight: 600;
+  }
+
+  .lg-cal__what span {
+    color: var(--lg-on-ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .lg-cal__list .lg-status {
+    grid-column: 3;
+  }
+
+  .lg-cal__list .lg-status--pending {
+    color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-cal__list .lg-status--done {
+    color: var(--lg-on-ink-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .lg-cal__list li {
+      grid-template-columns: 3.5rem 5rem minmax(0, 1fr) auto;
+    }
+
+    .lg-cal__list .lg-status {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-cal__intro {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: end;
+    }
+
+    .lg-cal__switch {
+      justify-items: start;
+    }
+
+    .lg-cal__seg {
+      flex-wrap: nowrap;
+      border-radius: 999px;
+    }
+
+    .lg-cal__body {
+      grid-template-columns: minmax(16rem, 0.75fr) 2fr;
+      gap: 3.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-cal__seg-line,
+    .lg-cal__seg button,
+    .lg-cal__list li {
+      transition: none;
+    }
+  }
+</style>

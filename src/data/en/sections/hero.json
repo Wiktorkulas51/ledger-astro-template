@@ -1,0 +1,47 @@
+{
+  "title": "Accounting where deadlines stop being scary.",
+  "description": "We keep the books for sole traders and companies in Bydgoszcz. You know the monthly cost before you start, and we take the deadlines off your desk.",
+  "primaryCta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Tax calendar",
+    "href": "/#kalendarz"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average from 187 client reviews"
+  },
+  "image": {
+    "src": "/images/demo/hero-accountant.webp",
+    "alt": "Accountant at her desk in a bright office in Bydgoszcz",
+    "placeholder": "Accountant at her desk in a bright office."
+  },
+  "imageNote": "Your accountant, at the desk where your file is kept.",
+  "facts": [
+    "From PLN 290 net a month",
+    "Takeover from another office without a gap",
+    "Professional liability insurance up to EUR 500,000"
+  ],
+  "documents": [
+    {
+      "title": "JPK_V7M, VAT return",
+      "detail": "Deadline: 25th of the month",
+      "status": "to file",
+      "statusPending": true
+    },
+    {
+      "title": "ZUS DRA",
+      "detail": "Contributions for the previous month, deadline 20th",
+      "status": "filed",
+      "statusPending": false
+    },
+    {
+      "title": "Invoice FV/10/2026",
+      "detail": "PLN 4,280.00 net",
+      "status": "booked",
+      "statusPending": false
+    }
+  ]
+}

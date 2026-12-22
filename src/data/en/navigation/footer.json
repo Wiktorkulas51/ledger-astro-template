@@ -1,0 +1,63 @@
+{
+  "about": "Bookkeeping, payroll and tax calendar for sole traders and companies in Bydgoszcz. Since 2009 in the same tenement house on ul. Gdańska.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        { "label": "Sole trader accounting", "href": "/services/sole-trader-accounting/" },
+        { "label": "Company accounting", "href": "/services/company-accounting/" },
+        { "label": "Payroll and HR", "href": "/services/payroll/" },
+        { "label": "Tax advice and audits", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About", "href": "/about/" },
+        { "label": "Client stories", "href": "/client-stories/" },
+        { "label": "Tax calendar", "href": "/#kalendarz" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Monthly deadline reminder",
+    "description": "One e-mail a month with the deadlines for your form of business. No spam.",
+    "placeholder": "Your e-mail address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Free quote",
+    "title": "Want to know your monthly cost?",
+    "description": "Send us your form of business and the number of documents. You get a fixed price within 24 hours.",
+    "ctaLabel": "Get a quote",
+    "ctaHref": "/contact/",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Promotional banner graphic"
+  }
+}

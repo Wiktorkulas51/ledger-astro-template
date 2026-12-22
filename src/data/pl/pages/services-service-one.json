@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Księgowość JDG",
+    "description": "Prowadzenie ksiąg jednoosobowych firm w Bydgoszczy: KPiR, ryczałt, skala podatkowa, ZUS i VAT, od 290 zł netto miesięcznie."
+  },
+  "label": "Księgowość JDG",
+  "heroImage": {
+    "alt": "Księgowy przegląda ewidencję jednoosobowej firmy",
+    "note": "Cena miesięczna zależy od liczby dokumentów"
+  },
+  "tagline": "Usługi, JDG",
+  "title": "Księgowość JDG, z terminami ZUS i podatków pod kontrolą.",
+  "lead": "Prowadzimy KPiR albo ewidencję ryczałtową, składamy zeznanie i płacimy ZUS na czas. Cena zależy tylko od liczby dokumentów w miesiącu. Od 290 zł netto miesięcznie.",
+  "image": {
+    "src": "/images/demo/detail-documents.webp",
+    "alt": "Dokumenty finansowe, kalkulator i długopis na biurku obok bordowego folderu"
+  },
+  "price": {
+    "amount": "Od 290 zł",
+    "note": "netto miesięcznie, do 20 dokumentów"
+  },
+  "facts": ["Stała cena miesięczna", "Terminy ZUS i podatków pod kontrolą", "Jeden stały księgowy"],
+  "weDo": {
+    "title": "Co robimy",
+    "intro": "Wszystko, czego Twoja firma potrzebuje, żeby co miesiąc być w porządku wobec urzędu skarbowego i ZUS.",
+    "items": [
+      {
+        "title": "Bieżące księgowanie",
+        "body": "Ewidencjonujemy sprzedaż i zakupy, przetwarzamy faktury i prowadzimy KPiR na bieżąco."
+      },
+      {
+        "title": "Zeznanie podatkowe",
+        "body": "Przygotowujemy i składamy PIT, według skali, podatku liniowego albo ryczałtu, i pilnujemy terminów."
+      },
+      {
+        "title": "Składki ZUS",
+        "body": "Wyliczamy składki, składamy deklarację DRA i z wyprzedzeniem wysyłamy Ci terminy płatności."
+      },
+      {
+        "title": "VAT i JPK_V7M",
+        "body": "Jeśli jesteś czynnym podatnikiem VAT, sprawdzamy VAT naliczony i składamy JPK_V7M do 25. dnia."
+      },
+      {
+        "title": "Faktury i dokumenty",
+        "body": "Ustawiamy prosty sposób przesyłania dokumentów. Wystarczy zdjęcie albo skan."
+      },
+      {
+        "title": "Raport miesięczny",
+        "body": "Raz w miesiącu dostajesz krótki raport: co zaksięgowaliśmy, co zapłaciliśmy i co jeszcze jest do zapłaty."
+      },
+      {
+        "title": "Kontakt z urzędem skarbowym",
+        "body": "Jeśli urząd skarbowy napisze do Ciebie, czytamy pismo, przygotowujemy odpowiedź i wyjaśniamy, co oznacza."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "Czego potrzebujemy od Ciebie",
+    "intro": "Krótka lista, żeby pierwszy miesiąc przebiegł bez przeszkód.",
+    "items": [
+      {
+        "title": "Dostęp do konta bankowego",
+        "body": "Dostęp tylko do odczytu albo miesięczne wyciągi w PDF lub CSV."
+      },
+      {
+        "title": "Faktury sprzedaży i zakupu",
+        "body": "Skany, zdjęcia albo eksport e-faktur z programu do fakturowania."
+      },
+      {
+        "title": "Dane Twojej firmy",
+        "body": "Forma działalności, data rozpoczęcia, status VAT i Twoje kody ZUS."
+      },
+      {
+        "title": "Twój wybór podatkowy",
+        "body": "Skala, podatek liniowy albo ryczałt oraz data ostatniego zeznania."
+      },
+      {
+        "title": "Stały kontakt",
+        "body": "Jedna osoba po Twojej stronie, która odpowiada na pytania i zatwierdza płatności."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pytania",
+    "items": [
+      {
+        "question": "Ile to kosztuje?",
+        "answer": "Od 290 zł netto miesięcznie za do 20 dokumentów. Cena jest stała, a zwykłe miesiące nie mają dopłat."
+      },
+      {
+        "question": "Co liczy się jako dokument?",
+        "answer": "Faktura, paragon, pozycja z wyciągu bankowego albo zawiadomienie ZUS. Sposób liczenia wyjaśniamy w sekcji cennika."
+      },
+      {
+        "question": "Czy mogę zmienić biuro?",
+        "answer": "Tak. Przejmujemy dokumenty, przygotowujemy pełnomocnictwo i uzgadniamy termin przekazania."
+      },
+      {
+        "question": "Kto odpowiada, gdy popełnimy błąd?",
+        "answer": "Mamy ubezpieczenie odpowiedzialności zawodowej do 500 000 euro, a każde zeznanie wyjaśniamy przed złożeniem."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

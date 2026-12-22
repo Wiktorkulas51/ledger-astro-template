@@ -1,0 +1,41 @@
+{
+  "title": "Kalendarz podatkowy dla Twojej formy działalności",
+  "description": "Wybierz formę działalności i zobacz miesięczne terminy, najbliższy z nich i liczbę dni, jakie zostały.",
+  "selectorLabel": "Forma działalności",
+  "counterLabel": "Do najbliższego terminu",
+  "counterUnit": "dni",
+  "statusDone": "złożone",
+  "statusPending": "do złożenia",
+  "forms": [
+    {
+      "id": "sole-trader-scale",
+      "label": "JDG, skala podatkowa lub podatek liniowy",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA i składki", "description": "Składki za poprzedni miesiąc. Składamy deklarację i opłacamy ją na czas." },
+        { "day": 20, "abbr": "PIT", "name": "Zaliczka na PIT", "description": "Miesięczna zaliczka od dochodu z działalności, według skali albo podatku liniowego." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R, jeśli zatrudniasz", "description": "Zaliczka na podatek z wynagrodzeń, składana za każdy miesiąc, w którym wypłacasz pensje." },
+        { "day": 25, "abbr": "VAT", "name": "Deklaracja VAT i JPK_V7M", "description": "Miesięczna deklaracja VAT dla czynnych podatników, składana elektronicznie w JPK_V7M." }
+      ]
+    },
+    {
+      "id": "sole-trader-lump-sum",
+      "label": "JDG, ryczałt",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA i składki", "description": "Składki za poprzedni miesiąc. Składamy deklarację i opłacamy ją na czas." },
+        { "day": 20, "abbr": "Ryczałt", "name": "Zaliczka na ryczałt", "description": "Miesięczna zaliczka od przychodu ryczałtowego, płatna do 20. dnia miesiąca." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R, jeśli zatrudniasz", "description": "Zaliczka na podatek z wynagrodzeń, składana za każdy miesiąc, w którym wypłacasz pensje." },
+        { "day": 25, "abbr": "VAT", "name": "Deklaracja VAT i JPK_V7M", "description": "Miesięczna deklaracja VAT dla czynnych podatników, składana elektronicznie w JPK_V7M." }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Spółka z o.o.",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA i składki", "description": "Składki pracowników i spółki za poprzedni miesiąc." },
+        { "day": 20, "abbr": "CIT", "name": "Zaliczka na CIT", "description": "Miesięczna zaliczka na podatek dochodowy od osób prawnych, płatna do 20. dnia miesiąca." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R od wynagrodzeń", "description": "Zaliczka na podatek od wynagrodzeń i umów wypłacanych pracownikom." },
+        { "day": 25, "abbr": "VAT", "name": "Deklaracja VAT i JPK_V7M", "description": "Miesięczna deklaracja VAT składana elektronicznie w JPK_V7M." }
+      ]
+    }
+  ]
+}

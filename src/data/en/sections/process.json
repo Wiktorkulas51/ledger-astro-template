@@ -1,0 +1,22 @@
+{
+  "title": "How a month with us looks",
+  "description": "Four steps, one contact and the same schedule every month.",
+  "steps": [
+    {
+      "title": "Documents arrive",
+      "description": "Invoices, receipts and bank data reach us by the 3rd of the month."
+    },
+    {
+      "title": "Booking and checks",
+      "description": "We book the documents by the 10th and flag anything that needs your decision."
+    },
+    {
+      "title": "Returns and payments",
+      "description": "We file the declarations and pay ZUS and tax by the 20th and the 25th."
+    },
+    {
+      "title": "Monthly report",
+      "description": "By the 5th of the next month you get a report with costs, revenue and the next deadlines."
+    }
+  ]
+}

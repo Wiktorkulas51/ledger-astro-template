@@ -1,0 +1,50 @@
+{
+  "title": "Osoby, które podpisują zeznania",
+  "description": "Każde zeznanie przygotowuje i sprawdza osoba z certyfikatem księgowym albo wpisem na listę doradców podatkowych.",
+  "members": [
+    {
+      "name": "Agnieszka Wróblewska",
+      "role": "Główna księgowa, wspólniczka",
+      "credential": "Certyfikat księgowy MF nr 31544/2009",
+      "experience": "17 lat w księgowości",
+      "image": {
+        "src": "/images/demo/team-1.webp",
+        "alt": "Agnieszka Wróblewska, główna księgowa",
+        "placeholder": "Portret głównej księgowej."
+      }
+    },
+    {
+      "name": "Tomasz Mazur",
+      "role": "Doradca podatkowy",
+      "credential": "Doradca podatkowy, wpis nr 12873",
+      "experience": "12 lat w doradztwie podatkowym",
+      "image": {
+        "src": "/images/demo/team-2.webp",
+        "alt": "Tomasz Mazur, doradca podatkowy",
+        "placeholder": "Portret doradcy podatkowego."
+      }
+    },
+    {
+      "name": "Joanna Kaczmarek",
+      "role": "Specjalistka ds. kadr i płac",
+      "credential": "Certyfikat księgowy MF nr 18207/2012",
+      "experience": "9 lat w kadrach i płacach",
+      "image": {
+        "src": "/images/demo/team-3.webp",
+        "alt": "Joanna Kaczmarek, specjalistka ds. płac",
+        "placeholder": "Portret specjalistki ds. płac."
+      }
+    },
+    {
+      "name": "Piotr Sikora",
+      "role": "Starszy księgowy, spółki",
+      "credential": "Certyfikat księgowy MF nr 22490/2015",
+      "experience": "10 lat, głównie spółki z o.o.",
+      "image": {
+        "src": "/images/demo/team-4.webp",
+        "alt": "Piotr Sikora, starszy księgowy",
+        "placeholder": "Portret starszego księgowego."
+      }
+    }
+  ]
+}

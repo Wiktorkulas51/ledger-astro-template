@@ -1,0 +1,41 @@
+{
+  "title": "Tax calendar for your form of business",
+  "description": "Pick your form of business and see the monthly deadlines, the next one and how many days you have left.",
+  "selectorLabel": "Form of business",
+  "counterLabel": "Next deadline",
+  "counterUnit": "days",
+  "statusDone": "filed",
+  "statusPending": "to file",
+  "forms": [
+    {
+      "id": "sole-trader-scale",
+      "label": "Sole trader, tax scale or flat tax",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA and contributions", "description": "Contributions for the previous month. We file the declaration and pay on time." },
+        { "day": 20, "abbr": "PIT", "name": "Advance income tax", "description": "Monthly advance on income from your business, on the tax scale or flat tax." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R, if you have employees", "description": "Advance tax on salaries, filed for each month in which you pay employees." },
+        { "day": 25, "abbr": "VAT", "name": "VAT return and JPK_V7M", "description": "Monthly VAT return for VAT payers, filed electronically with JPK_V7M." }
+      ]
+    },
+    {
+      "id": "sole-trader-lump-sum",
+      "label": "Sole trader, lump-sum tax",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA and contributions", "description": "Contributions for the previous month. We file the declaration and pay on time." },
+        { "day": 20, "abbr": "Lump sum", "name": "Lump-sum tax advance", "description": "Monthly advance on lump-sum income, due by the 20th." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R, if you have employees", "description": "Advance tax on salaries, filed for each month in which you pay employees." },
+        { "day": 25, "abbr": "VAT", "name": "VAT return and JPK_V7M", "description": "Monthly VAT return for VAT payers, filed electronically with JPK_V7M." }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Limited company (sp. z o.o.)",
+      "deadlines": [
+        { "day": 20, "abbr": "ZUS", "name": "ZUS DRA and contributions", "description": "Contributions for employees and the company for the previous month." },
+        { "day": 20, "abbr": "CIT", "name": "CIT advance", "description": "Monthly advance on corporate income tax, due by the 20th." },
+        { "day": 20, "abbr": "PIT-4R", "name": "PIT-4R on salaries", "description": "Advance tax on salaries and contracts paid to employees." },
+        { "day": 25, "abbr": "VAT", "name": "VAT return and JPK_V7M", "description": "Monthly VAT return, filed electronically with JPK_V7M." }
+      ]
+    }
+  ]
+}

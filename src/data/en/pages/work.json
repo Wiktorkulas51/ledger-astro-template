@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Client results in Bydgoszcz | Ledger Biuro Rachunkowe",
+    "description": "Four businesses from Bydgoszcz that moved their accounting to Ledger. Read the problem, the work we did and the result for each client, in figures."
+  },
+  "label": "Client stories",
+  "heroImage": {
+    "alt": "Office with a window onto the street"
+  },
+  "tagline": "Client stories",
+  "title": "They switched offices and kept their deadlines.",
+  "lead": "Four businesses from Bydgoszcz and the region that moved to us. The problem, what we did and the result in figures.",
+  "stories": [
+    {
+      "company": "Carpentry workshop",
+      "industry": "Sole trader",
+      "since": "Client since 2023",
+      "problem": "Invoices were paid into two accounts and ZUS notices arrived late.",
+      "action": "We took over the records in one weekend, merged both accounts and set up a monthly report.",
+      "result": "The monthly close went from 9 days to 3, and no ZUS notice was missed in 2025.",
+      "figure": "3 days",
+      "figureLabel": "monthly close, down from 9"
+    },
+    {
+      "company": "Medical practice",
+      "industry": "Company",
+      "since": "Client since 2024",
+      "problem": "The previous office missed a JPK_V7M deadline and a penalty notice followed.",
+      "action": "We filed the correction, set up a deadline calendar and checked every VAT return before filing.",
+      "result": "No penalties in the last 12 months, and the monthly report arrives by the 5th.",
+      "figure": "0 penalties",
+      "figureLabel": "in the last 12 months"
+    },
+    {
+      "company": "Online shop",
+      "industry": "Sole trader",
+      "since": "Client since 2024",
+      "problem": "Thousands of marketplace payouts and returns with no clear reconciliation.",
+      "action": "We matched payouts to invoices automatically and added a monthly VAT check.",
+      "result": "Reconciliation went from two days to two hours a month.",
+      "figure": "2 hours",
+      "figureLabel": "a month, down from 2 days"
+    },
+    {
+      "company": "Architecture studio",
+      "industry": "Company with 6 employees",
+      "since": "Client since 2022",
+      "problem": "Payroll and contracts were handled by three people in two offices.",
+      "action": "We moved payroll and contracts to one place and set up one calendar for all employees.",
+      "result": "Payroll runs by the 5th, and the company saved 14 hours of internal admin every month.",
+      "figure": "14 hours",
+      "figureLabel": "of internal admin saved every month"
+    }
+  ],
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

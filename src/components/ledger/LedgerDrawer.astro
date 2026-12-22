@@ -1,0 +1,236 @@
+---
+// Menu mobilne jako przekładki segregatora: każdy link to karta z języczkiem, na dole kontakt i wycena.
+// Otwieranie, pułapkę fokusu i Escape obsługuje wspólny src/scripts/drawer.ts.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import LedgerLogo from './LedgerLogo.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+const locale = getLocale(Astro);
+const { header, company } = getContent(locale);
+const tones = ['bordo', 'manila', 'ink'];
+---
+
+<div id="site-nav-drawer" class="lg-drawer" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+  <div class="lg-drawer__top">
+    <LedgerLogo />
+    <button type="button" class="lg-drawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+      <LedgerIcon name="close" />
+    </button>
+  </div>
+
+  <nav class="lg-drawer__nav" aria-label={header.aria.navMain}>
+    <ul>
+      {header.items.map((item, index) => (
+        <li class={`lg-drawer__item lg-drawer__item--${tones[index % tones.length]}`} style={`--i:${index}`}>
+          <a href={item.href} class="lg-drawer__link">
+            <span>{item.label}</span>
+            <LedgerIcon name="arrow" />
+          </a>
+          {item.children && (
+            <ul class="lg-drawer__sub">
+              {item.children.map((child) => (
+                <li><a href={child.href}>{child.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="lg-drawer__foot">
+    <div class="lg-drawer__ctas">
+      <a class="lg-btn" href={header.cta.href}>
+        <span>{header.cta.label}</span>
+        <span class="lg-btn__dot"><LedgerIcon name="arrow" /></span>
+      </a>
+      <a class="lg-btn lg-btn--outline" href={header.secondaryCta.href}>{header.secondaryCta.label}</a>
+    </div>
+    <a class="lg-drawer__phone lg-num" href={header.phone.href}>
+      <LedgerIcon name="phone" />
+      <span>{header.phone.label}</span>
+    </a>
+    <p class="lg-drawer__meta">{company.hours}<br />{company.address}, {company.zipCode} {company.city}</p>
+    <LanguageSwitcher />
+  </div>
+</div>
+
+<style>
+  .lg-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 var(--lg-gutter) 2rem;
+    background: var(--lg-bone);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s var(--lg-ease), visibility 0s linear 0.4s;
+  }
+
+  .lg-drawer:global(.is-open) {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s var(--lg-ease), visibility 0s;
+  }
+
+  .lg-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--lg-bar-h);
+  }
+
+  .lg-drawer__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    cursor: pointer;
+  }
+
+  .lg-drawer__close :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .lg-drawer__nav > ul {
+    display: grid;
+    margin: 0;
+    padding: 0 1.5rem 0 0;
+    list-style: none;
+  }
+
+  .lg-drawer__item {
+    position: relative;
+    margin-top: -0.75rem;
+    padding: 1.125rem 1.25rem 1.5rem;
+    border-radius: var(--lg-radius) 0 var(--lg-radius) var(--lg-radius);
+    background: var(--lg-sheet);
+    box-shadow: 0 -1px 0 var(--lg-rule), 0 10px 24px -18px rgb(60 32 20 / 0.4);
+    transform: translateY(0.75rem);
+    opacity: 0;
+    transition: transform 0.6s var(--lg-ease) calc(var(--i) * 60ms), opacity 0.4s var(--lg-ease) calc(var(--i) * 60ms);
+  }
+
+  .lg-drawer__item:first-child {
+    margin-top: 0;
+  }
+
+  .lg-drawer:global(.is-open) .lg-drawer__item {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Języczek przekładki przy prawej krawędzi każdej karty, każdy niżej od poprzedniego. */
+  .lg-drawer__item::after {
+    content: '';
+    position: absolute;
+    top: calc(0.75rem + var(--i) * 0.5rem);
+    right: -1.25rem;
+    width: 1.25rem;
+    height: 2.25rem;
+    border-radius: 0 8px 8px 0;
+    background: var(--tab);
+  }
+
+  .lg-drawer__item--bordo { --tab: var(--lg-bordo); }
+  .lg-drawer__item--manila { --tab: var(--lg-manila-deep); }
+  .lg-drawer__item--ink { --tab: var(--lg-ink); }
+
+  .lg-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--lg-ink);
+    font: 450 clamp(1.875rem, 8vw, 2.5rem) / 1.05 var(--lg-font-display);
+    font-variation-settings: 'opsz' 60;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .lg-drawer__link :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-drawer__sub {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-drawer__sub a {
+    display: block;
+    padding: 0.375rem 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .lg-drawer__foot {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .lg-drawer__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .lg-drawer__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--lg-ink);
+    font: 500 1.5rem/1 var(--lg-font-display);
+    text-decoration: none;
+  }
+
+  .lg-drawer__phone :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-drawer__meta {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 64rem) {
+    .lg-drawer {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-drawer,
+    .lg-drawer__item {
+      transition: none;
+    }
+
+    .lg-drawer__item {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>

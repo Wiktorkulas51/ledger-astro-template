@@ -1,0 +1,8 @@
+{
+  "title": "Ready for a quote?",
+  "description": "Send us a few details. You get a fixed monthly price within 24 hours.",
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

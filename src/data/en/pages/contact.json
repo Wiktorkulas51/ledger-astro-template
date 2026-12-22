@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact an accountant in Bydgoszcz | Ledger Biuro Rachunkowe",
+    "description": "Contact our Bydgoszcz accounting office by phone, e-mail or in person at ul. Gdańska 47/3. Send your details and get a fixed quote within 24 hours."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Entrance to the Ledger office in Bydgoszcz"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Phone",
+    "email": "E-mail",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Get a quote within 24 hours.",
+  "lead": "Tell us your form of business and how many documents you process a month. You get a fixed monthly price.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "Your form of business, the number of documents you process each month, and whether you are switching from another office."
+    },
+    {
+      "heading": "What happens next",
+      "body": "We get back to you with a short call or a date for a meeting at our office."
+    }
+  ]
+}

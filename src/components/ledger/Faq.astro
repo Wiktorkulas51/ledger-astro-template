@@ -1,0 +1,176 @@
+---
+// FAQ na natywnych <details>: działa bez skryptu, z klawiatury i w czytnikach ekranu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  index?: number;
+  /** Na podstronach pytania przychodzą z treści strony zamiast z sekcji FAQ. */
+  items?: { question: string; answer: string }[];
+  title?: string;
+  description?: string;
+  photo?: string | false;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { faq } = getContent(locale);
+const { index = 0, items = faq.items, title = faq.title, description = faq.description, photo = '/images/demo/office-1.webp' } = Astro.props;
+
+// FAQPage structured data from the same questions, so search results can show the answers.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+<Sheet id="pytania" tab={t('ledger.tab.faq')} tone="ink" index={index} labelledby="lg-faq-title">
+  <div class="lg-faq">
+    <div class="lg-faq__aside">
+      <h2 id="lg-faq-title" class="lg-h2">{noOrphans(title)}</h2>
+      {description && <p class="lg-lead">{noOrphans(description)}</p>}
+      {photo && (
+        <figure class="lg-faq__photo">
+          <img src={photo} alt="" width="1536" height="1024" loading="lazy" />
+        </figure>
+      )}
+    </div>
+
+    <div class="lg-faq__list">
+      {items.map((item, i) => (
+        <details name="lg-faq" open={i === 0}>
+          <summary>
+            <span>{noOrphans(item.question)}</span>
+            <span class="lg-faq__icon"><LedgerIcon name="plus" /></span>
+          </summary>
+          <p>{noOrphans(item.answer)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Sheet>
+
+<style>
+  .lg-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .lg-faq__aside {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .lg-faq__aside .lg-h2 {
+    max-width: 14ch;
+  }
+
+  .lg-faq__photo {
+    background: var(--lg-bone-2);
+    display: none;
+    margin: 1rem 0 0;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+  }
+
+  .lg-faq__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lg-faq__list details {
+    border-bottom: 1px solid var(--lg-rule);
+  }
+
+  .lg-faq__list details:first-child {
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-faq__list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.375rem 0;
+    font: 450 clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem)/1.3 var(--lg-font-display);
+    font-variation-settings: 'opsz' 24;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.3s var(--lg-ease);
+  }
+
+  .lg-faq__list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lg-faq__list summary:hover {
+    color: var(--lg-bordo);
+  }
+
+  .lg-faq__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--lg-rule);
+    transition: transform 0.45s var(--lg-ease), background-color 0.3s var(--lg-ease), color 0.3s var(--lg-ease);
+  }
+
+  .lg-faq__icon :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  details[open] .lg-faq__icon {
+    transform: rotate(45deg);
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    box-shadow: none;
+  }
+
+  .lg-faq__list details p {
+    margin: 0;
+    padding: 0 3.75rem 1.5rem 0;
+    color: var(--lg-muted);
+    line-height: 1.65;
+    max-width: 40rem;
+  }
+
+  @media (min-width: 64rem) {
+    .lg-faq {
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 5rem;
+    }
+
+    /* With several answers open the list grows past the photo, so the heading column stays beside it. */
+    .lg-faq__aside {
+      position: sticky;
+      top: calc(var(--lg-bar-h, 4.5rem) + 1.5rem);
+      align-self: start;
+    }
+
+    .lg-faq__photo {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-faq__icon,
+    .lg-faq__list summary {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Sole trader accounting, Bydgoszcz | Ledger Biuro Rachunkowe",
+    "description": "Bookkeeping for sole traders in Bydgoszcz: KPiR, flat tax, tax scale, ZUS and VAT. Fixed monthly price from PLN 290 net for up to 20 documents."
+  },
+  "label": "Sole trader accounting",
+  "heroImage": {
+    "alt": "Accountant reviewing the records of a sole trader",
+    "note": "The monthly price depends on the number of documents"
+  },
+  "tagline": "Services, sole traders",
+  "title": "Sole trader accounting, with ZUS and tax deadlines under control.",
+  "lead": "We keep your KPiR or flat-tax records, file your tax return and pay ZUS on time. The price depends only on how many documents you process each month. From PLN 290 net a month.",
+  "image": {
+    "src": "/images/demo/detail-documents.webp",
+    "alt": "Financial documents, a calculator and pen on a desk beside a burgundy folder"
+  },
+  "price": {
+    "amount": "from PLN 290",
+    "note": "net a month, up to 20 documents"
+  },
+  "facts": ["Fixed monthly price", "ZUS and tax deadlines tracked", "One named accountant"],
+  "weDo": {
+    "title": "What we do",
+    "intro": "Everything your business needs to stay on the right side of the tax office and ZUS, every month.",
+    "items": [
+      {
+        "title": "Monthly bookkeeping",
+        "body": "We record sales and purchases, process invoices and keep your KPiR in order."
+      },
+      {
+        "title": "Tax return",
+        "body": "We prepare and file your PIT, on the tax scale, flat tax or lump sum, and keep to the deadlines."
+      },
+      {
+        "title": "ZUS contributions",
+        "body": "We calculate the contributions, file the DRA declaration and send you the payment dates in advance."
+      },
+      {
+        "title": "VAT and JPK_V7M",
+        "body": "If you are a VAT payer, we check the input VAT and file JPK_V7M by the 25th."
+      },
+      {
+        "title": "Invoices and documents",
+        "body": "We set up a simple way to send documents. A photo or a scan is enough."
+      },
+      {
+        "title": "Monthly report",
+        "body": "Once a month you get a short report: what we booked, what we paid and what is still due."
+      },
+      {
+        "title": "Contact with the tax office",
+        "body": "If the tax office writes to you, we read the letter, prepare the answer and explain what it means."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "What we need from you",
+    "intro": "A short list, so that the first month runs smoothly.",
+    "items": [
+      {
+        "title": "Access to your bank account",
+        "body": "Read-only access or monthly statements, in PDF or CSV."
+      },
+      {
+        "title": "Sales and purchase invoices",
+        "body": "Scans, photos or an export of e-invoices from your billing tool."
+      },
+      {
+        "title": "Your business details",
+        "body": "Form of business, start date, VAT status and your ZUS codes."
+      },
+      {
+        "title": "Your tax choice",
+        "body": "Tax scale, flat tax or lump sum, and the date of your last tax return."
+      },
+      {
+        "title": "A named contact",
+        "body": "One person in your business who answers our questions and approves payments."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "How much does it cost?",
+        "answer": "From PLN 290 net a month for up to 20 documents. The price is fixed, and ordinary months carry no extra charges."
+      },
+      {
+        "question": "What counts as a document?",
+        "answer": "An invoice, a receipt, a bank statement line or a ZUS notice. The pricing section explains the count."
+      },
+      {
+        "question": "Can I switch from another office?",
+        "answer": "Yes. We take over the records, arrange the power of attorney and agree the handover date."
+      },
+      {
+        "question": "Who is liable if we make a mistake?",
+        "answer": "We carry professional liability insurance of up to EUR 500,000, and we explain every return before filing."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

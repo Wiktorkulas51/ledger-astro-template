@@ -1,0 +1,14 @@
+{
+  "title": "A local office that answers the phone",
+  "description": "We have kept the books in the same tenement house on ul. Gdańska since 2009. Clients call us, meet us in person and know who works on their file.",
+  "image": {
+    "src": "/images/demo/meeting-1.webp",
+    "alt": "Client meeting at a table with documents",
+    "placeholder": "Client meeting at a table with documents."
+  },
+  "stats": [
+    { "value": "17", "label": "years in business" },
+    { "value": "240", "label": "clients on monthly plans" },
+    { "value": "24 h", "label": "to a fixed quote" }
+  ]
+}

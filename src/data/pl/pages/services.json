@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Usługi",
+    "description": "Księgowość jednoosobowych firm, spółek, kadry i płace oraz doradztwo podatkowe w Bydgoszczy. Stałe ceny miesięczne i jeden księgowy dla klienta."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "alt": "Dokumenty na biurku w biurze rachunkowym"
+  },
+  "tagline": "Usługi",
+  "title": "Księgowość, kadry i doradztwo podatkowe z jednego biura.",
+  "lead": "Wybierz usługę, która pasuje do Twojej formy działalności. Każda zaczyna się od krótkiej rozmowy i stałej ceny miesięcznej.",
+  "items": [
+    {
+      "title": "Księgowość JDG",
+      "body": "KPiR, ryczałt albo skala podatkowa, ZUS i VAT dla jednoosobowych firm.",
+      "href": "/services/sole-trader-accounting/",
+      "price": "od 290 zł netto",
+      "image": {
+        "src": "/images/demo/detail-documents.webp",
+        "alt": "Faktury i dokumenty jednoosobowej firmy"
+      }
+    },
+    {
+      "title": "Pełna księgowość spółek",
+      "body": "Pełne prowadzenie ksiąg spółek z o.o.: bilans, CIT, JPK i sprawozdania roczne.",
+      "href": "/services/company-accounting/",
+      "price": "od 1 200 zł netto",
+      "image": {
+        "src": "/images/demo/meeting-1.webp",
+        "alt": "Właściciele i księgowa przy stole spotkań"
+      }
+    },
+    {
+      "title": "Kadry i płace",
+      "body": "Umowy o pracę, listy płac, ZUS i PIT-4R dla Twoich pracowników, z dotrzymanymi terminami.",
+      "href": "/services/payroll/",
+      "price": "od 60 zł za pracownika",
+      "image": {
+        "src": "/images/demo/payroll-desk.webp",
+        "alt": "Biurko z dokumentami płacowymi"
+      }
+    },
+    {
+      "title": "Doradztwo podatkowe i kontrole",
+      "body": "Pomoc przy pismach z urzędu skarbowego, wyjaśnienia decyzji i wsparcie podczas kontroli podatkowej.",
+      "href": "/contact/",
+      "price": "Wycena w 24 h",
+      "image": {
+        "src": "/images/demo/detail-binders.webp",
+        "alt": "Segregatory z dokumentami podatkowymi na półce"
+      }
+    }
+  ],
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

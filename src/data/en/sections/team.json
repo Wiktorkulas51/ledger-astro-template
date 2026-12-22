@@ -1,0 +1,50 @@
+{
+  "title": "The people who sign the returns",
+  "description": "Every return is prepared and checked by a person with an accounting certificate or a tax adviser entry.",
+  "members": [
+    {
+      "name": "Agnieszka Wróblewska",
+      "role": "Chief accountant, partner",
+      "credential": "Accounting certificate of the Ministry of Finance, no. 31544/2009",
+      "experience": "17 years in accounting",
+      "image": {
+        "src": "/images/demo/team-1.webp",
+        "alt": "Agnieszka Wróblewska, chief accountant",
+        "placeholder": "Portrait of the chief accountant."
+      }
+    },
+    {
+      "name": "Tomasz Mazur",
+      "role": "Tax adviser",
+      "credential": "Tax adviser entry no. 12873",
+      "experience": "12 years in tax advice",
+      "image": {
+        "src": "/images/demo/team-2.webp",
+        "alt": "Tomasz Mazur, tax adviser",
+        "placeholder": "Portrait of the tax adviser."
+      }
+    },
+    {
+      "name": "Joanna Kaczmarek",
+      "role": "Payroll and HR specialist",
+      "credential": "Accounting certificate of the Ministry of Finance, no. 18207/2012",
+      "experience": "9 years in payroll",
+      "image": {
+        "src": "/images/demo/team-3.webp",
+        "alt": "Joanna Kaczmarek, payroll specialist",
+        "placeholder": "Portrait of the payroll specialist."
+      }
+    },
+    {
+      "name": "Piotr Sikora",
+      "role": "Senior accountant, companies",
+      "credential": "Accounting certificate of the Ministry of Finance, no. 22490/2015",
+      "experience": "10 years, mostly limited companies",
+      "image": {
+        "src": "/images/demo/team-4.webp",
+        "alt": "Piotr Sikora, senior accountant",
+        "placeholder": "Portrait of the senior accountant."
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Polityka cookies",
+    "description": "Jakich plików cookies używa Ledger Biuro Rachunkowe na tej stronie i jak możesz nimi zarządzać."
+  },
+  "label": "Cookies",
+  "tagline": "Prawne",
+  "title": "Polityka cookies.",
+  "lead": "Cookies to małe pliki zapisywane w przeglądarce. Ta strona wymienia rodzaje, których używamy, i wyjaśnia, jak nimi zarządzać.",
+  "sections": [
+    {
+      "heading": "Pliki niezbędne",
+      "body": "Zapisujemy Twój wybór zgody w pliku niezbędnym. Bez niego strona nie działa poprawnie, dlatego jest zawsze aktywny."
+    },
+    {
+      "heading": "Pliki analityczne",
+      "body": "Pliki analityczne pomagają nam zrozumieć, które strony są przydatne. Ustawiamy je dopiero po akceptacji w banerze zgody."
+    },
+    {
+      "heading": "Zarządzanie cookies",
+      "body": "Wybór możesz zmienić w dowolnej chwili, linkiem ustawień cookies w stopce albo w ustawieniach przeglądarki."
+    }
+  ]
+}

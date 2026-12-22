@@ -1,0 +1,26 @@
+{
+  "title": "Switching from another office in four steps",
+  "description": "We take over the documents and balances, so your tax returns and ZUS filings never miss a month during the change.",
+  "steps": [
+    {
+      "time": "Day 1",
+      "title": "Call and quote",
+      "description": "We look at your last returns, your documents and the balances, and agree on a fixed monthly price."
+    },
+    {
+      "time": "Up to 7 days",
+      "title": "Power of attorney and notice",
+      "description": "You sign the power of attorney for us. We send the notice to your old office and ask for the records."
+    },
+    {
+      "time": "Up to 14 days",
+      "title": "Takeover of documents and balances",
+      "description": "We copy the ledger, the tax and ZUS accounts and the open items, and check them against the old closing."
+    },
+    {
+      "time": "End of the first month",
+      "title": "First month closed with us",
+      "description": "You get the first monthly report and a call to walk through it. From then on, the calendar is ours to watch."
+    }
+  ]
+}

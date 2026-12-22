@@ -1,0 +1,63 @@
+{
+  "about": "Księgowość, kadry i kalendarz podatkowy dla jednoosobowych firm i spółek w Bydgoszczy. Od 2009 roku w tej samej kamienicy przy ul. Gdańskiej.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Zbudowane przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        { "label": "Księgowość JDG", "href": "/services/sole-trader-accounting/" },
+        { "label": "Pełna księgowość spółek", "href": "/services/company-accounting/" },
+        { "label": "Kadry i płace", "href": "/services/payroll/" },
+        { "label": "Doradztwo podatkowe i kontrole", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Firma",
+      "links": [
+        { "label": "O nas", "href": "/about/" },
+        { "label": "Historie klientów", "href": "/client-stories/" },
+        { "label": "Kalendarz podatkowy", "href": "/#kalendarz" },
+        { "label": "Kontakt", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+        { "label": "Regulamin", "href": "/terms/" },
+        { "label": "Polityka cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+    { "label": "Regulamin", "href": "/terms/" },
+    { "label": "Polityka cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Miesięczne przypomnienie o terminach",
+    "description": "Jeden e-mail w miesiącu z terminami dla Twojej formy działalności. Bez spamu.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Zgadzam się na politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Bezpłatna wycena",
+    "title": "Chcesz znać miesięczny koszt?",
+    "description": "Napisz, jaka jest Twoja forma działalności i ile masz dokumentów. Dostaniesz stałą cenę w ciągu 24 godzin.",
+    "ctaLabel": "Wycena w 24 h",
+    "ctaHref": "/contact/",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Wnętrze biura w Bydgoszczy"
+  }
+}

@@ -1,0 +1,205 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PageHead from '@components/ledger/PageHead.astro';
+import Sheet from '@components/ledger/Sheet.astro';
+import Reviews from '@components/ledger/Reviews.astro';
+import ContactBlock from '@components/ledger/ContactBlock.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { workPage: page } = getContent(locale);
+---
+
+<Layout title={page.seo.title} description={page.seo.description} footerJoined>
+  <PageHead label={page.label} title={page.title} lead={page.lead} tone="manila">
+    <ol slot="aside" class="lg-figures">
+      {page.stories.map((story) => (
+        <li>
+          <span class="lg-figures__num lg-num">{story.figure}</span>
+          <span class="lg-figures__label">{story.figureLabel}</span>
+        </li>
+      ))}
+    </ol>
+  </PageHead>
+
+  <div class="lg-stack">
+    <Sheet id="historie" tab={t('ledger.tab.stories')} tone="bordo" index={0}>
+      <div class="lg-stories">
+        {page.stories.map((story) => (
+          <article class="lg-story">
+            <header class="lg-story__head">
+              <h2 class="lg-h3">{story.company}</h2>
+              <p>{story.industry}<br />{story.since}</p>
+              <p class="lg-story__figure">
+                <span class="lg-num">{story.figure}</span>
+                <span>{story.figureLabel}</span>
+              </p>
+            </header>
+            <dl class="lg-story__rows">
+              <div>
+                <dt>{t('ledger.problem')}</dt>
+                <dd>{noOrphans(story.problem)}</dd>
+              </div>
+              <div>
+                <dt>{t('ledger.action')}</dt>
+                <dd>{noOrphans(story.action)}</dd>
+              </div>
+              <div>
+                <dt>{t('ledger.result')}</dt>
+                <dd>{noOrphans(story.result)}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </Sheet>
+    <Reviews index={1} />
+  </div>
+  <ContactBlock index={2} />
+</Layout>
+
+<style>
+  .lg-figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+    background: var(--lg-rule);
+  }
+
+  .lg-figures li {
+    display: grid;
+    align-content: end;
+    gap: 0.5rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    background: var(--lg-bone);
+  }
+
+  .lg-figures li:first-child {
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+  }
+
+  .lg-figures__num {
+    font: 400 clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem)/1 var(--lg-font-display);
+    font-variation-settings: 'opsz' 60;
+    letter-spacing: -0.03em;
+  }
+
+  .lg-figures__label {
+    color: var(--lg-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .lg-figures li:first-child .lg-figures__label {
+    color: var(--lg-bordo-soft);
+  }
+
+  .lg-stories {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 2.25rem 0;
+    border-top: 1px solid var(--lg-rule);
+  }
+
+  .lg-story:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lg-story:last-child {
+    padding-bottom: 0;
+  }
+
+  .lg-story__head {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .lg-story__head p {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lg-story__head .lg-story__figure {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    color: var(--lg-ink);
+  }
+
+  .lg-story__figure span:first-child {
+    color: var(--lg-bordo);
+    font: 400 2.75rem/1 var(--lg-font-display);
+    letter-spacing: -0.03em;
+  }
+
+  .lg-story__figure span:last-child {
+    font-size: 0.875rem;
+  }
+
+  .lg-story__rows {
+    display: grid;
+    margin: 0;
+  }
+
+  .lg-story__rows > div {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1rem 0;
+    border-top: 1px dashed var(--lg-manila-deep);
+  }
+
+  .lg-story__rows > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .lg-story__rows dt {
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .lg-story__rows > div:last-child dt {
+    color: var(--lg-bordo);
+  }
+
+  .lg-story__rows dd {
+    margin: 0;
+    color: var(--lg-muted);
+    line-height: 1.6;
+    max-width: 44rem;
+  }
+
+  @media (min-width: 48rem) {
+    .lg-story__rows > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-story {
+      grid-template-columns: minmax(14rem, 0.6fr) 2fr;
+      gap: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Cookie policy and consent settings | Ledger Biuro Rachunkowe",
+    "description": "Which cookies this website uses, why the necessary ones are always on, and how to change your consent choice at any time through the footer link or browser."
+  },
+  "label": "Cookies",
+  "tagline": "Legal",
+  "title": "Cookie Policy.",
+  "lead": "Cookies are small files stored in your browser. This page lists the types we use and how to manage them.",
+  "sections": [
+    {
+      "heading": "Necessary cookies",
+      "body": "We store your consent choice in a necessary cookie. The website cannot work correctly without it, so it is always active."
+    },
+    {
+      "heading": "Analytics cookies",
+      "body": "Analytics cookies help us understand which pages are useful. They are set only after you accept them in the consent banner."
+    },
+    {
+      "heading": "Managing cookies",
+      "body": "You can change your choice at any time with the cookie settings link in the footer, or in your browser settings."
+    }
+  ]
+}

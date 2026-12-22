@@ -1,0 +1,86 @@
+---
+// Znak Ledger: przekładka segregatora z języczkiem w kolorze marki i wordmark w Newsreaderze.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+
+const { tone = 'light' } = Astro.props;
+const locale = getLocale(Astro);
+const { company } = getContent(locale);
+---
+
+<a class:list={['lg-logo', `lg-logo--${tone}`]} href={routePath('home', locale)} aria-label={company.name}>
+  <svg class="lg-logo__mark" viewBox="0 0 32 36" aria-hidden="true">
+    <rect class="lg-logo__sheet" x="1" y="5" width="24" height="30" rx="4" />
+    <path class="lg-logo__tab" d="M25 9h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-3Z" />
+    <path class="lg-logo__lines" d="M7 14h12M7 19h12M7 24h8" />
+  </svg>
+  <span class="lg-logo__word">Ledger</span>
+</a>
+
+<style>
+  .lg-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--lg-ink);
+    text-decoration: none;
+  }
+
+  .lg-logo__mark {
+    width: 1.75rem;
+    height: 2rem;
+    flex: none;
+  }
+
+  .lg-logo__sheet {
+    fill: var(--lg-sheet);
+    stroke: var(--lg-ink);
+    stroke-width: 1.5;
+  }
+
+  .lg-logo__tab {
+    fill: var(--lg-bordo);
+    transition: transform 0.45s var(--lg-ease);
+  }
+
+  .lg-logo__lines {
+    stroke: var(--lg-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  .lg-logo__word {
+    font: 500 1.625rem/1 var(--lg-font-display);
+    font-variation-settings: 'opsz' 48;
+    letter-spacing: -0.02em;
+  }
+
+  .lg-logo--dark {
+    color: var(--lg-on-ink);
+  }
+
+  .lg-logo--dark .lg-logo__sheet {
+    fill: var(--lg-ink-2);
+    stroke: var(--lg-on-ink);
+  }
+
+  .lg-logo--dark .lg-logo__lines {
+    stroke: var(--lg-on-ink);
+  }
+
+  .lg-logo:hover .lg-logo__tab {
+    transform: translateX(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-logo__tab {
+      transition: none;
+    }
+  }
+</style>

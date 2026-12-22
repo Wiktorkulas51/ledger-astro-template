@@ -1,0 +1,82 @@
+{
+  "submitLabel": "Send request",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment.",
+  "successTitle": "Request received",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. We reply within one working day.",
+  "errorMessage": "Something went wrong. Please try again later.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form, you agree to be contacted and you have read the privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Get a quote in 24 hours",
+  "intro": "Tell us about your business and how many documents you process a month.",
+  "endpoint": "",
+  "demoMessage": "The form is not connected yet, so nothing is sent. The recipient address is set before launch.",
+  "serviceField": {
+    "name": "service",
+    "label": "Service",
+    "placeholder": "Choose a service",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "I agree to the processing of my data to answer my request, as described in our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Nowak",
+      "autoComplete": "name"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna.nowak@company.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 500 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "business",
+      "label": "Form of business",
+      "type": "select",
+      "required": true,
+      "placeholder": "Choose a form",
+      "options": [
+        "Sole trader, tax scale or flat tax",
+        "Sole trader, lump-sum tax",
+        "Limited company (sp. z o.o.)",
+        "Other"
+      ]
+    },
+    {
+      "name": "documents",
+      "label": "Documents per month",
+      "type": "select",
+      "required": true,
+      "placeholder": "Choose a range",
+      "options": ["Up to 20", "21 to 50", "51 to 100", "More than 100"]
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Tell us what you need and when.",
+      "rows": 5
+    }
+  ]
+}

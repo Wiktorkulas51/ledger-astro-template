@@ -1,0 +1,54 @@
+{
+  "title": "What clients say after switching to us",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 187 client reviews"
+  },
+  "items": [
+    {
+      "quote": "I was paying for a service I never saw. Now I get a report and a call every month. The first deadline we handled together was filed a week early.",
+      "author": "Krzysztof Nowicki",
+      "role": "Owner, sole trader",
+      "company": "Nowicki Carpentry",
+      "industry": "Woodworking",
+      "score": "5",
+      "result": "Monthly close went from 9 days to 3"
+    },
+    {
+      "quote": "Our clinic has strict rules for invoices and payroll. Ledger knew them from the first call and never asked me to explain the same thing twice.",
+      "author": "Marta Lis",
+      "role": "Practice manager",
+      "company": "Lis Medical Practice",
+      "industry": "Medical practice",
+      "score": "5",
+      "result": "No penalty notices in the last 12 months"
+    },
+    {
+      "quote": "Marketplace payouts were a mess. Every payout is now matched to an invoice, and I finally know what I earned in a given month.",
+      "author": "Bartosz Duda",
+      "role": "Owner, online shop",
+      "company": "Duda Home Textiles",
+      "industry": "E-commerce",
+      "score": "5",
+      "result": "Reconciliation went from 2 days to 2 hours a month"
+    },
+    {
+      "quote": "Three people in two offices were doing our payroll. Now one team does it, and our staff know exactly where their payslip is.",
+      "author": "Ewa Sokołowska",
+      "role": "Co-owner",
+      "company": "Sokołowska Architects",
+      "industry": "Architecture",
+      "score": "5",
+      "result": "14 hours of internal admin saved every month"
+    },
+    {
+      "quote": "The tax office sent a letter about a VAT return from 2023. Ledger read it, explained it in plain words and answered it before the deadline.",
+      "author": "Rafał Wieczorek",
+      "role": "Owner, sole trader",
+      "company": "Wieczorek IT",
+      "industry": "IT services",
+      "score": "5",
+      "result": "Letter answered on time, no fine"
+    }
+  ]
+}

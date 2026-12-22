@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Privacy policy and data rights | Ledger Biuro Rachunkowe",
+    "description": "How Ledger Biuro Rachunkowe in Bydgoszcz processes personal data sent through this website, how long we keep it and which rights you have. Write to us anytime."
+  },
+  "label": "Privacy",
+  "tagline": "Legal",
+  "title": "Privacy Policy.",
+  "lead": "This page explains which personal data Ledger Biuro Rachunkowe sp. z o.o. processes when you use this website, and what rights you have.",
+  "sections": [
+    {
+      "heading": "Data controller",
+      "body": "The controller is Ledger Biuro Rachunkowe sp. z o.o., ul. Gdańska 47/3, 85-005 Bydgoszcz. You can reach us at biuro@ledger-bydgoszcz.pl."
+    },
+    {
+      "heading": "Data we collect",
+      "body": "When you send a request through the form, we collect your name, e-mail address, phone number, form of business and the message you write. The server logs the standard technical data that every website records."
+    },
+    {
+      "heading": "Why and how long",
+      "body": "We use the data to answer your request and prepare a quote. We keep requests for up to 12 months. If you become a client, we keep the data for as long as accounting law requires."
+    },
+    {
+      "heading": "Cookies",
+      "body": "The site uses necessary cookies to remember your consent choice. Analytics tools are used only after you accept them."
+    },
+    {
+      "heading": "Your rights",
+      "body": "You can ask for access, correction, deletion or restriction of your data, and you can object to processing based on our legitimate interest. Write to us at the address above."
+    }
+  ]
+}

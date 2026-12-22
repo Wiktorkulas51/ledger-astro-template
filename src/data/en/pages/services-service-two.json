@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Accounting for limited companies | Ledger Biuro Rachunkowe",
+    "description": "Full bookkeeping for limited companies in Bydgoszcz: balance sheet, CIT, JPK and annual reports. Monthly closing by the 10th, from PLN 1,200 net a month."
+  },
+  "label": "Company accounting",
+  "heroImage": {
+    "alt": "Company documents on a desk",
+    "note": "The price depends on the volume of documents and reporting"
+  },
+  "tagline": "Services, companies",
+  "title": "Full accounting for your company, with no surprises at year end.",
+  "lead": "We keep the ledger, prepare the balance sheet, file CIT and JPK, and close the year without a rush. From PLN 1,200 net a month.",
+  "image": {
+    "src": "/images/demo/meeting-1.webp",
+    "alt": "Owners and an accountant at a meeting table reviewing the year-end figures"
+  },
+  "price": {
+    "amount": "from PLN 1,200",
+    "note": "net a month, excluding annual statements"
+  },
+  "facts": ["Monthly closing by the 10th", "Read-only access to your banks", "Help during a tax audit"],
+  "weDo": {
+    "title": "What we do",
+    "intro": "The full cycle of company accounting, from the first invoice to the signed annual report.",
+    "items": [
+      {
+        "title": "Bookkeeping",
+        "body": "We book every transaction in the ledger, reconcile bank accounts and keep the chart of accounts clean."
+      },
+      {
+        "title": "Monthly closing",
+        "body": "We close each month by the 10th, so you see the real profit and the cash position."
+      },
+      {
+        "title": "CIT returns",
+        "body": "We calculate the advance payments, prepare the annual CIT return and file it on time."
+      },
+      {
+        "title": "JPK and VAT",
+        "body": "We file JPK_V7M, JPK_FA and the VAT return, and check the figures before we send them."
+      },
+      {
+        "title": "Balance sheet and profit and loss",
+        "body": "We prepare the balance sheet, the profit and loss account and the notes for the year."
+      },
+      {
+        "title": "Shareholder documents",
+        "body": "We prepare resolutions, the annual financial statements and the documents for the register."
+      },
+      {
+        "title": "Reports for management",
+        "body": "A monthly summary for the owners with costs, revenue and the points that need a decision."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "What we need from you",
+    "intro": "Information that lets us close the books faster.",
+    "items": [
+      {
+        "title": "Company documents",
+        "body": "Articles of association, an extract from the National Court Register (KRS) and the list of shareholders."
+      },
+      {
+        "title": "Bank access",
+        "body": "Read-only access to all company bank accounts and card statements."
+      },
+      {
+        "title": "Invoices and contracts",
+        "body": "All sales and purchase invoices, plus contracts with a value above PLN 10,000."
+      },
+      {
+        "title": "Inventory and assets",
+        "body": "A list of fixed assets, stock and any leases."
+      },
+      {
+        "title": "A decision-maker",
+        "body": "A board member or owner who approves the closing and signs the returns."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "What does the monthly price include?",
+        "answer": "Bookkeeping, monthly closing, VAT and JPK filings. The annual statements and CIT returns are priced separately in the agreement."
+      },
+      {
+        "question": "How long does the switch take?",
+        "answer": "Usually around 30 days. We agree the handover date with the old office and close the old year with them."
+      },
+      {
+        "question": "Do you handle a tax audit?",
+        "answer": "Yes. We prepare the documents, explain each position and attend the meetings with the inspector."
+      },
+      {
+        "question": "What if the figures are not ready on time?",
+        "answer": "We agree the closing date in the agreement, and we tell you early if a document is missing."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Get a quote in 24 h",
+    "href": "/contact/"
+  }
+}

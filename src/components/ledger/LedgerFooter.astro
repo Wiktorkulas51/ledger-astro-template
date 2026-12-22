@@ -1,0 +1,201 @@
+---
+// Stopka na grafitowym: ostatnia, tylna okładka segregatora. Dane rejestrowe stoją jawnie, bo
+// klient biura rachunkowego sprawdza NIP i adres zanim zadzwoni.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LedgerLogo from './LedgerLogo.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+interface Props {
+  /** Gdy nad stopką stoi grafitowa sekcja kontaktu, stopka nie zaczyna się nową okładką. */
+  joined?: boolean;
+}
+
+const { joined = false } = Astro.props;
+const locale = getLocale(Astro);
+const { footer, company, header } = getContent(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class:list={['lg-foot', 'lg-on-ink', joined && 'lg-foot--joined']}>
+  <div class="lg-foot__inner">
+    <div class="lg-foot__brand">
+      <LedgerLogo tone="dark" />
+      <p>{footer.about}</p>
+      <a class="lg-foot__phone lg-num" href={header.phone.href}>
+        <LedgerIcon name="phone" />
+        <span>{header.phone.label}</span>
+      </a>
+      <a class="lg-foot__mail" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+
+    {footer.columns.map((column) => (
+      <nav class="lg-foot__col" aria-label={column.title}>
+        <p class="lg-foot__title">{column.title}</p>
+        <ul>
+          {column.links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    <div class="lg-foot__col lg-foot__reg">
+      <p class="lg-foot__title">{company.fullName}</p>
+      <p>{company.address}<br />{company.zipCode} {company.city}</p>
+      <p class="lg-num">NIP {company.nip}<br />REGON {company.regon}</p>
+      <p>{company.hours}</p>
+    </div>
+  </div>
+
+  <div class="lg-foot__base">
+    <p>© {year} {company.fullName}{company.fullName.endsWith('.') ? '' : '.'} {footer.copyrightText}</p>
+    <p>{footer.attribution.prefix} <a href={footer.attribution.href} rel="noopener">{footer.attribution.linkLabel}</a></p>
+  </div>
+</footer>
+
+<style>
+  .lg-foot {
+    position: relative;
+    margin: clamp(1.75rem, 3vw, 2.75rem) calc(var(--lg-gutter) * 0.5) calc(var(--lg-gutter) * 0.5);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4.5vw, 4.5rem) 0;
+    border-radius: var(--lg-radius-sheet);
+    background: var(--lg-ink);
+    color: var(--lg-on-ink);
+    overflow: hidden;
+  }
+
+  .lg-foot--joined {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .lg-foot__inner {
+    display: grid;
+    gap: 2.5rem 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--lg-ink-line);
+  }
+
+  .lg-foot__brand {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-width: 22rem;
+  }
+
+  .lg-foot__brand p,
+  .lg-foot__reg p {
+    margin: 0;
+    color: var(--lg-on-ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .lg-foot__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+    color: var(--lg-on-ink);
+    font: 450 1.625rem/1 var(--lg-font-display);
+    text-decoration: none;
+  }
+
+  .lg-foot__phone :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-foot__mail {
+    color: var(--lg-on-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--lg-ink-line);
+    text-underline-offset: 0.3em;
+  }
+
+  .lg-foot__title {
+    margin: 0 0 1rem;
+    color: var(--lg-on-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .lg-foot__col ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-foot__col a,
+  .lg-foot__base a {
+    color: var(--lg-on-ink-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color 0.3s var(--lg-ease);
+  }
+
+  .lg-foot__col a:hover,
+  .lg-foot__mail:hover,
+  .lg-foot__base a:hover {
+    color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-foot__reg {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .lg-foot__reg .lg-foot__title {
+    margin-bottom: 0.25rem;
+  }
+
+  .lg-foot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    /* Why: the giant faded "Ledger" wordmark under the base line was removed; the cover now ends on the legal line. */
+    padding: 1.5rem 0 2rem;
+  }
+
+  .lg-foot__base p {
+    margin: 0;
+    color: var(--lg-on-ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .lg-foot__base p a {
+    font-size: inherit;
+  }
+
+  @media (min-width: 48rem) {
+    .lg-foot__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg-foot__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .lg-foot {
+      margin-right: calc(var(--lg-gutter) * 0.5 + var(--lg-tab-rail));
+    }
+
+    .lg-foot__inner {
+      grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+    }
+
+    .lg-foot__brand {
+      grid-column: auto;
+    }
+  }
+</style>

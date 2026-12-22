@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Kadry i płace",
+    "description": "Płace, umowy o pracę, ZUS i PIT-4R dla pracodawców w Bydgoszczy. Dopłaty są wymienione w cenniku."
+  },
+  "label": "Kadry i płace",
+  "heroImage": {
+    "alt": "Dokumenty płacowe i kalkulator",
+    "note": "60 zł za pracownika, 40 zł za umowę cywilnoprawną"
+  },
+  "tagline": "Usługi, płace",
+  "title": "Kadry i płace, które wypłacają właściwą kwotę na czas.",
+  "lead": "Przygotowujemy umowy, listy płac i deklaracje ZUS dla Twoich pracowników. Znasz koszt każdej osoby, zanim zacznie się miesiąc.",
+  "image": {
+    "src": "/images/demo/payroll-desk.webp",
+    "alt": "Biurko z dokumentami płacowymi i kalkulatorem"
+  },
+  "price": {
+    "amount": "Od 60 zł za pracownika",
+    "note": "netto miesięcznie, 40 zł za umowę cywilnoprawną"
+  },
+  "facts": ["Paski gotowe do 5. dnia", "Zmiany do ZUS w tym samym dniu", "Każde zgłoszenie zatwierdzasz Ty"],
+  "weDo": {
+    "title": "Co robimy",
+    "intro": "Wszystko, co dotyczy zatrudnienia, od umowy po pasek wypłaty i zgłoszenie do ZUS.",
+    "items": [
+      {
+        "title": "Umowy o pracę",
+        "body": "Przygotowujemy umowę, regulamin pracy i zawiadomienia wymagane przez prawo."
+      },
+      {
+        "title": "Miesięczne płace",
+        "body": "Wyliczamy wynagrodzenia, premie i potrącenia oraz przygotowujemy paski do 5. dnia."
+      },
+      {
+        "title": "Deklaracje ZUS",
+        "body": "Składamy ZUS DRA i miesięczne deklaracje, a składki opłacamy do 20. dnia."
+      },
+      {
+        "title": "PIT-4R",
+        "body": "Wyliczamy i składamy PIT-4R wraz z zaliczkami za każdego pracownika."
+      },
+      {
+        "title": "Urlopy i nieobecności",
+        "body": "Prowadzimy salda urlopów, zwolnienia i nieobecności w jednym miejscu."
+      },
+      {
+        "title": "Umowy cywilnoprawne",
+        "body": "Obsługujemy umowy zlecenia i o dzieło z właściwymi składkami."
+      },
+      {
+        "title": "Zmiany w zatrudnieniu",
+        "body": "Nowe zatrudnienia, rezygnacje i zmiany wynagrodzenia zgłaszamy do ZUS tego samego dnia."
+      }
+    ]
+  },
+  "youProvide": {
+    "title": "Czego potrzebujemy od Ciebie",
+    "intro": "Informacje, których potrzebujemy raz, a potem aktualizacje co miesiąc.",
+    "items": [
+      {
+        "title": "Dane pracownika",
+        "body": "Imię, nazwisko, adres, PESEL, konto bankowe i datę rozpoczęcia pracy dla każdej osoby."
+      },
+      {
+        "title": "Czas pracy i urlopy",
+        "body": "Miesięczna lista godzin, nadgodzin, zwolnień i nieobecności."
+      },
+      {
+        "title": "Warunki płacowe",
+        "body": "Wynagrodzenie brutto, premie i wszystkie inne regularne świadczenia."
+      },
+      {
+        "title": "Podpisane umowy",
+        "body": "Kopie umów o pracę i wszystkich aneksów do nich."
+      },
+      {
+        "title": "Osoba kontaktowa w firmie",
+        "body": "Jedna osoba, która potwierdza kartę czasu pracy do 3. dnia każdego miesiąca."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pytania",
+    "items": [
+      {
+        "question": "Ile kosztują płace?",
+        "answer": "60 zł netto za pracownika na etacie i 40 zł za umowę cywilnoprawną, dodawane do miesięcznego planu księgowości."
+      },
+      {
+        "question": "Czy możecie przejąć płace w trakcie roku?",
+        "answer": "Tak. Przejmujemy dokumenty od pierwszego dnia miesiąca i prowadzimy dane narastające od początku roku."
+      },
+      {
+        "question": "Kto składa zgłoszenie do ZUS?",
+        "answer": "Przygotowujemy zgłoszenie, a Ty je zatwierdzasz przed wysłaniem, więc zachowujesz kontrolę nad tym, co wychodzi z firmy."
+      },
+      {
+        "question": "Czy odpowiadacie na pytania pracowników?",
+        "answer": "Nasi pracownicy odpowiadają na pytania o paski i umowy, a pracownik dostaje krótką odpowiedź na piśmie."
+      }
+    ]
+  },
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "calculator": {
+    "title": "Work out your monthly fee",
+    "documents": { "label": "Documents per month", "max": 150, "initial": 35 },
+    "employees": { "label": "Employees on payroll", "max": 20 },
+    "contracts": { "label": "Civil contracts per month", "max": 20 },
+    "plans": [
+      { "limit": 20, "price": 290 },
+      { "limit": 50, "price": 450 },
+      { "limit": 100, "price": 690 },
+      { "limit": null, "price": 1200 }
+    ],
+    "employeeRate": 60,
+    "contractRate": 40,
+    "planLabel": "Your plan",
+    "totalLabel": "Net per month",
+    "priceFormat": "PLN {value}",
+    "fromFormat": "from PLN {value}",
+    "note": "Prices are net. We confirm the amount in the contract before you switch."
+  },
+  "title": "The price depends on how many documents you have",
+  "description": "You pay for the number of documents each month, net. Nothing is added later.",
+  "highlightBadge": "Most often chosen",
+  "plans": [
+    {
+      "name": "Start",
+      "documents": "Up to 20 documents",
+      "price": "PLN 290",
+      "priceNote": "net per month",
+      "highlighted": false,
+      "cta": { "label": "Choose Start", "href": "/contact/" }
+    },
+    {
+      "name": "Business",
+      "documents": "Up to 50 documents",
+      "price": "PLN 450",
+      "priceNote": "net per month",
+      "highlighted": true,
+      "cta": { "label": "Choose Business", "href": "/contact/" }
+    },
+    {
+      "name": "Growth",
+      "documents": "Up to 100 documents",
+      "price": "PLN 690",
+      "priceNote": "net per month",
+      "highlighted": false,
+      "cta": { "label": "Choose Growth", "href": "/contact/" }
+    },
+    {
+      "name": "Company",
+      "documents": "Full accounting for a company",
+      "price": "from PLN 1,200",
+      "priceNote": "net per month",
+      "highlighted": false,
+      "cta": { "label": "Ask about Company", "href": "/contact/" }
+    }
+  ],
+  "features": [
+    { "label": "Documents per month", "values": ["Up to 20", "Up to 50", "Up to 100", "By agreement"] },
+    { "label": "VAT and JPK_V7M filing", "values": ["Yes", "Yes", "Yes", "Yes"] },
+    { "label": "ZUS DRA and contributions", "values": ["Yes", "Yes", "Yes", "Yes"] },
+    { "label": "Tax calendar and reminders", "values": ["Yes", "Yes", "Yes", "Yes"] },
+    { "label": "Monthly consultation", "values": ["No", "30 min", "1 h", "2 h"] },
+    { "label": "Named accountant", "values": ["E-mail", "E-mail and phone", "Phone and e-mail", "Dedicated accountant"] },
+    { "label": "Monthly report", "values": ["No", "Yes", "Yes", "Yes"] },
+    { "label": "Support during a tax inspection", "values": ["No", "No", "Yes", "Yes"] }
+  ],
+  "extras": [
+    { "label": "Employee on payroll", "price": "PLN 60 per month" },
+    { "label": "Civil contract (contract of mandate or commission)", "price": "PLN 40 per contract" }
+  ],
+  "note": "Prices are net. VAT at 23% is added to invoices where the law requires it. A document is an invoice, receipt, bank line or ZUS notice that we book. Every extra cost is listed here."
+}

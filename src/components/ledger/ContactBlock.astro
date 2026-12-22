@@ -1,0 +1,220 @@
+---
+// Kontakt: grafitowa okładka, która przechodzi w stopkę. Formularz leży na jasnej kartce,
+// obok dane biura i zdjęcie wejścia do kamienicy, żeby było wiadomo, dokąd przyjść.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import LedgerIcon from './LedgerIcon.astro';
+import LedgerForm from './LedgerForm.astro';
+
+interface Props {
+  index?: number;
+  headingLevel?: 'h1' | 'h2';
+  /** Na stronie kontaktu nagłówek strony mówi już o wycenie, więc sekcja dostaje inny tytuł. */
+  title?: string;
+  description?: string;
+}
+
+const { index = 0, headingLevel = 'h2', title, description } = Astro.props;
+const Heading = headingLevel;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { contactSection: c, header } = getContent(locale);
+---
+
+<section id="wycena" class="lg-contact lg-on-ink" style={`--i:${index % 5}`} aria-labelledby="lg-contact-title" data-lg-sheet>
+  <div class="lg-contact__rail">
+    <a class="lg-contact__tab" href="#wycena" data-lg-tab>{t('ledger.tab.contact')}</a>
+  </div>
+  <div class="lg-contact__inner">
+    <div class="lg-contact__info">
+      <Heading id="lg-contact-title" class="lg-h2">{noOrphans(title ?? c.title)}</Heading>
+      <p class="lg-lead">{noOrphans(description ?? c.description)}</p>
+      <ul class="lg-contact__details">
+        <li>
+          <LedgerIcon name="phone" />
+          <a class="lg-num" href={header.phone.href}>{c.details.phone}</a>
+        </li>
+        <li>
+          <LedgerIcon name="mail" />
+          <a href={`mailto:${c.details.email}`}>{c.details.email}</a>
+        </li>
+        <li>
+          <LedgerIcon name="pin" />
+          <span>{c.details.address}</span>
+        </li>
+        <li>
+          <LedgerIcon name="clock" />
+          <span>{c.details.hours}</span>
+        </li>
+      </ul>
+      <figure class="lg-contact__photo">
+        <img src="/images/demo/office-2.webp" alt="" width="1536" height="1024" loading="lazy" />
+      </figure>
+    </div>
+
+    <div class="lg-contact__paper">
+      <LedgerForm />
+    </div>
+  </div>
+</section>
+
+<style>
+  .lg-contact {
+    position: relative;
+    margin: clamp(1.75rem, 3vw, 2.75rem) calc(var(--lg-gutter) * 0.5) 0;
+    border-radius: var(--lg-radius-sheet) var(--lg-radius-sheet) 0 0;
+    background: var(--lg-ink);
+    color: var(--lg-on-ink);
+    scroll-margin-top: calc(var(--lg-bar-h) + 1.5rem);
+  }
+
+  .lg-contact__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4.5vw, 4.5rem) clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--lg-ink-line);
+  }
+
+  .lg-contact__info {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+
+  .lg-contact__info .lg-h2 {
+    max-width: 13ch;
+  }
+
+  .lg-contact__details {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-contact__details li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lg-contact__details :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-contact__details a {
+    color: var(--lg-on-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--lg-ink-line);
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.3s var(--lg-ease);
+  }
+
+  .lg-contact__details a:hover {
+    text-decoration-color: var(--lg-bordo-on-ink);
+  }
+
+  .lg-contact__details li:first-child a {
+    font: 450 1.75rem/1 var(--lg-font-display);
+    text-decoration: none;
+  }
+
+  .lg-contact__photo {
+    background: var(--lg-bone-2);
+    display: none;
+    margin: 0.5rem 0 0;
+    aspect-ratio: 3 / 2;
+    max-width: 26rem;
+    border-radius: var(--lg-radius);
+    overflow: hidden;
+  }
+
+  .lg-contact__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lg-contact__paper {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--lg-radius);
+    background: var(--lg-bone);
+    color: var(--lg-ink);
+  }
+
+  .lg-contact__rail {
+    position: absolute;
+    bottom: 100%;
+    right: calc(1.25rem + var(--i) * 1.75rem);
+  }
+
+  .lg-contact__tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 0.875rem;
+    border-radius: 10px 10px 0 0;
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: width 0.45s var(--lg-ease), padding 0.45s var(--lg-ease);
+  }
+
+  @media (min-width: 64rem) {
+    .lg-contact__inner {
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .lg-contact__photo {
+      display: block;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .lg-contact {
+      margin-right: calc(var(--lg-gutter) * 0.5 + var(--lg-tab-rail));
+    }
+
+    .lg-contact__rail {
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      right: auto;
+      width: var(--lg-tab-rail);
+    }
+
+    .lg-contact__tab {
+      position: sticky;
+      top: calc(var(--lg-bar-h) + 1.5rem + var(--i) * 2.5rem);
+      margin-top: calc(2.5rem + var(--i) * 2.5rem);
+      width: 2.25rem;
+      min-height: 0;
+      padding: 1.125rem 0;
+      justify-content: center;
+      border-radius: 0 12px 12px 0;
+      writing-mode: vertical-rl;
+      font-size: 0.875rem;
+    }
+
+    .lg-contact__tab:hover,
+    .lg-contact:global(.is-current) .lg-contact__tab {
+      width: var(--lg-tab-rail);
+      padding-right: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-contact__tab {
+      transition: none;
+    }
+  }
+</style>

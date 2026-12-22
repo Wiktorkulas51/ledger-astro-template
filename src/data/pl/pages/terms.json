@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Regulamin",
+    "description": "Zasady korzystania z tej strony i podstawowe zasady składania zapytania o wycenę w Ledger Biuro Rachunkowe."
+  },
+  "label": "Regulamin",
+  "tagline": "Prawne",
+  "title": "Regulamin.",
+  "lead": "Regulamin obejmuje korzystanie z tej strony i proces zapytania o wycenę. Umowę o świadczenie usług podpisujemy osobno z każdym klientem.",
+  "sections": [
+    {
+      "heading": "Korzystanie ze strony",
+      "body": "Strona przedstawia nasze usługi i pozwala zapytać o wycenę. Informacje na stronie mają charakter ogólny i nie zastępują indywidualnej konsultacji."
+    },
+    {
+      "heading": "Wyceny",
+      "body": "Wycenę przygotowujemy po krótkiej rozmowie, na podstawie liczby dokumentów i formy działalności, którą nam podasz. Jest ważna przez 30 dni, chyba że umowa stanowi inaczej."
+    },
+    {
+      "heading": "Umowa i opłaty",
+      "body": "Pracujemy na podstawie pisemnej umowy na czas nieokreślony z jednomiesięcznym okresem wypowiedzenia. Ceny są netto, a każdy dodatkowy koszt jest podany w cenniku przed podpisaniem umowy."
+    },
+    {
+      "heading": "Odpowiedzialność",
+      "body": "Mamy ubezpieczenie odpowiedzialności zawodowej do 500 000 euro za jedną szkodę. Polisa jest dostępna przed podpisaniem umowy."
+    },
+    {
+      "heading": "Zmiany",
+      "body": "Możemy zmienić regulamin. Aktualna wersja jest zawsze opublikowana na tej stronie."
+    }
+  ]
+}

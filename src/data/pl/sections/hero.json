@@ -1,0 +1,47 @@
+{
+  "title": "Księgowość, przy której terminy przestają straszyć.",
+  "description": "Prowadzimy księgi jednoosobowych firm i spółek w Bydgoszczy. Znasz miesięczny koszt, zanim zaczniesz, a terminy zdejmujemy z Twojego biurka.",
+  "primaryCta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Kalendarz podatkowy",
+    "href": "/#kalendarz"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 187 opinii klientów"
+  },
+  "image": {
+    "src": "/images/demo/hero-accountant.webp",
+    "alt": "Księgowa przy biurku w jasnym biurze w Bydgoszczy",
+    "placeholder": "Księgowa przy biurku w jasnym biurze."
+  },
+  "imageNote": "Twoja księgowa, przy biurku, na którym leży Twoja teczka.",
+  "facts": [
+    "Od 290 zł netto miesięcznie",
+    "Przejęcie od innego biura bez przerwy",
+    "Ubezpieczenie OC do 500 000 euro"
+  ],
+  "documents": [
+    {
+      "title": "Deklaracja JPK_V7M, VAT",
+      "detail": "Termin: 25. dzień miesiąca",
+      "status": "do złożenia",
+      "statusPending": true
+    },
+    {
+      "title": "ZUS DRA",
+      "detail": "Składki za poprzedni miesiąc, termin 20.",
+      "status": "złożone",
+      "statusPending": false
+    },
+    {
+      "title": "Faktura FV/10/2026",
+      "detail": "4 280,00 zł netto",
+      "status": "zaksięgowana",
+      "statusPending": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fullName": "Ledger Biuro Rachunkowe sp. z o.o.",
+  "name": "Ledger Biuro Rachunkowe",
+  "nip": "731-204-58-62",
+  "regon": "382917462",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Księgowość z terminami pod kontrolą, w Bydgoszczy.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Księgowość z terminami pod kontrolą, w Bydgoszczy.",
+  "email": "biuro@ledger-bydgoszcz.pl",
+  "phone": "+48 52 345 67 80",
+  "address": "ul. Gdańska 47/3",
+  "zipCode": "85-005",
+  "city": "Bydgoszcz",
+  "hours": "Poniedziałek do piątku, 8:00 do 16:00.",
+  "socials": {}
+}

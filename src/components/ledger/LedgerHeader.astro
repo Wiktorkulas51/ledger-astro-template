@@ -1,0 +1,294 @@
+---
+// Pełnoszeroki pasek na kości. Po przewinięciu dostaje linię rubryki, żeby nie odcinał się od hero.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import LedgerLogo from './LedgerLogo.astro';
+import LedgerIcon from './LedgerIcon.astro';
+
+const locale = getLocale(Astro);
+const { header } = getContent(locale);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href !== '/' && path.includes(href.replace(/\/$/, ''));
+---
+
+<header class="lg-bar" data-lg-bar>
+  <div class="lg-bar__inner">
+    <LedgerLogo />
+
+    <nav class="lg-bar__nav" aria-label={header.aria.navMain}>
+      <ul>
+        {header.items.map((item) => (
+          <li class:list={[item.children && 'has-sub']}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.children && <LedgerIcon name="arrow-down" class="lg-bar__caret" />}
+            </a>
+            {item.children && (
+              <div class="lg-bar__sub">
+                <ul>
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href}>
+                        <span>{child.label}</span>
+                        <LedgerIcon name="arrow" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="lg-bar__actions">
+      <a class="lg-bar__phone" href={header.phone.href}>
+        <LedgerIcon name="phone" />
+        <span class="lg-num">{header.phone.label}</span>
+      </a>
+      <div class="lg-bar__lang"><LanguageSwitcher /></div>
+      <a class="lg-btn lg-btn--outline lg-btn--sm lg-bar__zone" href={header.secondaryCta.href}>{header.secondaryCta.label}</a>
+      <a class="lg-btn lg-btn--sm" href={header.cta.href}>
+        <span>{header.cta.label}</span>
+        <span class="lg-btn__dot"><LedgerIcon name="arrow" /></span>
+      </a>
+      <button type="button" class="lg-bar__toggle" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+        <LedgerIcon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const bar = () => document.querySelector<HTMLElement>('[data-lg-bar]');
+  const sync = () => bar()?.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', sync, { passive: true });
+  document.addEventListener('astro:page-load', sync);
+  sync();
+</script>
+
+<style>
+  .lg-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--lg-bone);
+    transition: box-shadow 0.4s var(--lg-ease);
+  }
+
+  .lg-bar:global(.is-scrolled) {
+    box-shadow: 0 1px 0 var(--lg-rule);
+  }
+
+  .lg-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--lg-bar-h);
+    padding: 0 var(--lg-gutter);
+  }
+
+  .lg-bar__nav {
+    display: none;
+    margin-left: 1.5rem;
+  }
+
+  .lg-bar__nav > ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-bar__nav > ul > li {
+    position: relative;
+  }
+
+  .lg-bar__nav > ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: 999px;
+    color: var(--lg-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s var(--lg-ease);
+  }
+
+  .lg-bar__nav > ul > li > a:hover,
+  .lg-bar__nav > ul > li:focus-within > a {
+    background: var(--lg-bone-2);
+  }
+
+  .lg-bar__nav a[aria-current='page'] {
+    color: var(--lg-bordo);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.45em;
+  }
+
+  .lg-bar__nav :global(.lg-bar__caret) {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.35s var(--lg-ease);
+  }
+
+  .has-sub:hover :global(.lg-bar__caret),
+  .has-sub:focus-within :global(.lg-bar__caret) {
+    transform: rotate(180deg);
+  }
+
+  .lg-bar__sub {
+    position: absolute;
+    top: 100%;
+    left: -0.5rem;
+    padding-top: 0.5rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.375rem);
+    transition: opacity 0.3s var(--lg-ease), transform 0.4s var(--lg-ease), visibility 0s linear 0.4s;
+  }
+
+  .has-sub:hover .lg-bar__sub,
+  .has-sub:focus-within .lg-bar__sub {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s var(--lg-ease), transform 0.4s var(--lg-ease), visibility 0s;
+  }
+
+  .lg-bar__sub ul {
+    display: grid;
+    min-width: 17rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    border-radius: var(--lg-radius);
+    background: var(--lg-sheet);
+    box-shadow: 0 0 0 1px var(--lg-rule), var(--lg-shadow-doc);
+  }
+
+  .lg-bar__sub a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--lg-radius-sm);
+    color: var(--lg-ink);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: background-color 0.3s var(--lg-ease), color 0.3s var(--lg-ease);
+  }
+
+  .lg-bar__sub a :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--lg-bordo);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.3s var(--lg-ease), transform 0.4s var(--lg-ease);
+  }
+
+  .lg-bar__sub a:hover {
+    background: var(--lg-bone);
+  }
+
+  .lg-bar__sub a:hover :global(svg) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lg-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-left: auto;
+  }
+
+  .lg-bar__phone {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 0.5rem;
+    color: var(--lg-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lg-bar__phone :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--lg-bordo);
+  }
+
+  .lg-bar__phone:hover {
+    color: var(--lg-bordo);
+  }
+
+  .lg-bar__lang,
+  .lg-bar__zone {
+    display: none;
+  }
+
+  .lg-bar__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lg-ink);
+    color: var(--lg-on-ink);
+    cursor: pointer;
+  }
+
+  .lg-bar__toggle :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (max-width: 30rem) {
+    .lg-bar__actions > .lg-btn:not(.lg-bar__zone) {
+      padding-left: 0.875rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-bar__nav,
+    .lg-bar__lang {
+      display: block;
+    }
+
+    .lg-bar__zone {
+      display: inline-flex;
+    }
+
+    .lg-bar__toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .lg-bar__phone {
+      display: inline-flex;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-bar,
+    .lg-bar__sub,
+    .lg-bar__sub a :global(svg),
+    .lg-bar__nav :global(.lg-bar__caret) {
+      transition: none;
+    }
+  }
+</style>

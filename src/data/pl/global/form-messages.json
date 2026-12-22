@@ -1,0 +1,82 @@
+{
+  "submitLabel": "Wyślij zapytanie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy Twoje zapytanie",
+  "loadingMessage": "Chwila cierpliwości.",
+  "successTitle": "Zapytanie otrzymane",
+  "errorTitle": "Nie udało się wysłać zapytania",
+  "resetLabel": "Wyślij kolejne zapytanie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Odpowiadamy w ciągu jednego dnia roboczego.",
+  "errorMessage": "Coś poszło nie tak. Spróbuj ponownie później.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysłanie formularza oznacza zgodę na kontakt i zapoznanie się z polityką prywatności.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Wycena w 24 godziny",
+  "intro": "Napisz, czym się zajmujesz i ile dokumentów miesięcznie przechodzi przez Twoją firmę.",
+  "endpoint": "",
+  "demoMessage": "Ten formularz nie wysyła jeszcze żadnych danych. Adres odbiorcy zostanie podłączony przed startem.",
+  "serviceField": {
+    "name": "service",
+    "label": "Usługa",
+    "placeholder": "Wybierz usługę",
+    "otherOption": "Coś innego"
+  },
+  "rodoConsent": "Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na zapytanie, zgodnie z naszą",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Nowak",
+      "autoComplete": "name"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna.nowak@firma.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 500 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "business",
+      "label": "Forma działalności",
+      "type": "select",
+      "required": true,
+      "placeholder": "Wybierz formę",
+      "options": [
+        "Jednoosobowa działalność, skala podatkowa lub podatek liniowy",
+        "Jednoosobowa działalność, ryczałt",
+        "Spółka z o.o.",
+        "Inna"
+      ]
+    },
+    {
+      "name": "documents",
+      "label": "Dokumenty miesięcznie",
+      "type": "select",
+      "required": true,
+      "placeholder": "Wybierz przedział",
+      "options": ["Do 20", "21 do 50", "51 do 100", "Więcej niż 100"]
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Napisz, czego potrzebujesz i do kiedy.",
+      "rows": 5
+    }
+  ]
+}

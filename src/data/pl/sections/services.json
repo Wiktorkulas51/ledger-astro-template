@@ -1,0 +1,50 @@
+{
+  "title": "Cztery usługi, jeden księgowy dla klienta",
+  "description": "Wybierz usługę, która pasuje do Twojej formy działalności. Każda zaczyna się od krótkiej rozmowy i stałej ceny miesięcznej.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Księgowość JDG",
+      "description": "KPiR, zeznania, ZUS i VAT dla jednoosobowych firm.",
+      "href": "/services/sole-trader-accounting/",
+      "image": {
+        "src": "/images/demo/office-1.webp",
+        "alt": "Biuro z oknem na ulicę",
+        "placeholder": "Biuro z oknem na ulicę."
+      }
+    },
+    {
+      "title": "Pełna księgowość spółek",
+      "description": "Pełne prowadzenie ksiąg, bilans, CIT i JPK dla spółek z o.o.",
+      "href": "/services/company-accounting/",
+      "image": {
+        "src": "/images/demo/detail-binders.webp",
+        "alt": "Segregatory na półce",
+        "placeholder": "Segregatory na półce."
+      }
+    },
+    {
+      "title": "Kadry i płace",
+      "description": "Umowy, listy płac, ZUS i PIT-4R dla Twoich pracowników.",
+      "href": "/services/payroll/",
+      "image": {
+        "src": "/images/demo/detail-documents.webp",
+        "alt": "Dokumenty na biurku",
+        "placeholder": "Dokumenty na biurku."
+      }
+    },
+    {
+      "title": "Doradztwo podatkowe i kontrole",
+      "description": "Pomoc przy pismach z urzędu skarbowego, kontrolach i pytaniach podatkowych.",
+      "href": "/contact/",
+      "image": {
+        "src": "/images/demo/advisory-desk.webp",
+        "alt": "Biurko z laptopem i segregatorami",
+        "placeholder": "Biurko z laptopem i segregatorami."
+      }
+    }
+  ]
+}

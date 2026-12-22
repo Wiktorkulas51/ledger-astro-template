@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "O nas",
+    "description": "Ledger Biuro Rachunkowe w Bydgoszczy, od 2009 roku. Nasz zespół, nasze biuro i sposób pracy z klientami."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "alt": "Biuro w bydgoskiej kamienicy",
+    "note": "Nasze biuro przy ul. Gdańskiej 47/3 w Bydgoszczy"
+  },
+  "tagline": "O nas",
+  "title": "Księgowość z jednego biura od 2009 roku.",
+  "lead": "Prowadzimy księgi jednoosobowych firm i spółek w Bydgoszczy. Każdy klient ma jednego księgowego, jeden numer do telefonu i jasny koszt miesięczny.",
+  "milestones": [
+    {
+      "year": "2009",
+      "text": "Otwieramy biuro dwuosobowe w Bydgoszczy."
+    },
+    {
+      "year": "2015",
+      "text": "Zespół rośnie do pięciu osób, a my obsługujemy pierwsze spółki z o.o."
+    },
+    {
+      "year": "2019",
+      "text": "Uruchamiamy usługi kadrowo-płacowe dla pracodawców."
+    },
+    {
+      "year": "2026",
+      "text": "Dziewięć osób prowadzi księgi około 240 klientów."
+    }
+  ],
+  "values": [
+    {
+      "title": "Odpowiadamy w ciągu dnia roboczego",
+      "body": "Osoba, która zna Twoją teczkę, odpowiada na pytanie w ciągu jednego dnia roboczego."
+    },
+    {
+      "title": "Koszt znasz najpierw",
+      "body": "Podajemy koszt miesięczny przed startem, więc pierwsza faktura nie zaskakuje."
+    },
+    {
+      "title": "Nikt nie zostaje sam z urzędem",
+      "body": "Jeśli urząd skarbowy napisze do Ciebie, czytamy pismo razem z Tobą i przygotowujemy odpowiedź."
+    }
+  ],
+  "office": {
+    "title": "Biuro",
+    "body": "Jasne biuro z widokiem na ulicę. Papierowe dokumenty przechowujemy na miejscu przez wymagany prawem czas, a skany w zaszyfrowanym archiwum."
+  },
+  "insurance": {
+    "title": "Ubezpieczenie OC",
+    "body": "Nasze ubezpieczenie odpowiedzialności zawodowej obejmuje do 500 000 euro za jedną szkodę. Polisę pokazujemy każdemu klientowi przed podpisaniem umowy."
+  },
+  "team": {
+    "title": "Nasz zespół",
+    "body": "Każda osoba, która podpisuje zeznanie, ma certyfikat księgowy albo wpis na listę doradców podatkowych. Ich uprawnienia są opisane w sekcji zespołu na stronie głównej."
+  },
+  "sections": [],
+  "cta": {
+    "label": "Wycena w 24 h",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "items": [
+    { "label": "O nas", "href": "/about/" },
+    {
+      "label": "Usługi",
+      "href": "/services/",
+      "children": [
+        { "label": "Księgowość JDG", "href": "/services/sole-trader-accounting/" },
+        { "label": "Pełna księgowość spółek", "href": "/services/company-accounting/" },
+        { "label": "Kadry i płace", "href": "/services/payroll/" },
+        { "label": "Doradztwo podatkowe i kontrole", "href": "/contact/" }
+      ]
+    },
+    { "label": "Klienci", "href": "/client-stories/" },
+    { "label": "Kontakt", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Wycena",
+    "href": "/contact/",
+    "hoverLabel": "Wycena w 24 h"
+  },
+  "secondaryCta": {
+    "label": "Strefa klienta",
+    "href": "/contact/"
+  },
+  "phone": {
+    "label": "+48 52 345 67 80",
+    "href": "tel:+48523456780"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Główna nawigacja",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}

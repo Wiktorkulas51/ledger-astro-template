@@ -1,0 +1,70 @@
+{
+  "title": "Who we keep the books for",
+  "description": "Four kinds of clients, four different sets of documents. Pick yours and see what is in the scope.",
+  "tabs": [
+    {
+      "label": "Sole traders",
+      "situation": "You run a one-person business. You know your work, but the tax rules and deadlines feel like a trap.",
+      "scope": [
+        "KPiR or flat-tax records",
+        "Tax return and advance payments",
+        "ZUS contributions and the DRA declaration",
+        "VAT and JPK_V7M, if you are a VAT payer",
+        "A monthly report of income and costs"
+      ],
+      "documents": "10 to 30 documents a month",
+      "link": {
+        "label": "Sole trader accounting",
+        "href": "/services/sole-trader-accounting/"
+      }
+    },
+    {
+      "label": "Limited companies",
+      "situation": "Your company needs a ledger, a balance sheet and a CIT return, and the owner wants to see real numbers every month.",
+      "scope": [
+        "Full bookkeeping and monthly closing",
+        "CIT returns and advance payments",
+        "JPK and VAT filings",
+        "Balance sheet, profit and loss and annual notes",
+        "Shareholder resolutions and register filings"
+      ],
+      "documents": "40 to 150 documents a month",
+      "link": {
+        "label": "Company accounting",
+        "href": "/services/company-accounting/"
+      }
+    },
+    {
+      "label": "E-commerce",
+      "situation": "Marketplace payouts, returns and foreign sales mean hundreds of small transactions that must be matched every week.",
+      "scope": [
+        "Matching payouts to invoices",
+        "VAT on EU and marketplace sales",
+        "Returns and refunds in the ledger",
+        "Monthly closing for each sales channel",
+        "Payroll for a small team, if you have one"
+      ],
+      "documents": "120 to 400 documents a month",
+      "link": {
+        "label": "Company accounting",
+        "href": "/services/company-accounting/"
+      }
+    },
+    {
+      "label": "Medical practices",
+      "situation": "A clinic or practice has strict rules for invoices, payroll and deadlines, and no time to chase the paperwork.",
+      "scope": [
+        "Invoices for patients and insurers",
+        "Payroll for medical staff",
+        "ZUS and PIT-4R for employees",
+        "Monthly VAT and JPK filings",
+        "Support during a tax inspection"
+      ],
+      "documents": "60 to 120 documents a month",
+      "link": {
+        "label": "Company accounting",
+        "href": "/services/company-accounting/"
+      }
+    }
+  ]
+}

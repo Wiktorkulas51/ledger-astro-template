@@ -1,0 +1,160 @@
+---
+// Przejście z innego biura: prawdziwa sekwencja, którą łączy jedna linia.
+// Why: numbered circles repeated a pattern used across other templates; for a client afraid of a gap in filings
+// the time is the promise, so the time label itself sits on the line as the marker (order stays in the <ol>).
+// Linia rysuje się raz, gdy sekcja wejdzie w widok.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import Sheet from './Sheet.astro';
+
+interface Props {
+  index?: number;
+}
+
+const { index = 0 } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { switch: steps } = getContent(locale);
+---
+
+<Sheet id="przejscie" tab={t('ledger.tab.switch')} tone="ink" index={index} labelledby="lg-switch-title">
+  <div class="lg-switch">
+    <header class="lg-switch__head">
+      <h2 id="lg-switch-title" class="lg-h2">{noOrphans(steps.title)}</h2>
+      <p class="lg-lead">{noOrphans(steps.description)}</p>
+    </header>
+
+    <ol class="lg-switch__steps">
+      <span class="lg-switch__line" aria-hidden="true"></span>
+      {steps.steps.map((step, i) => (
+        <li style={`--s:${i}`}>
+          <span class="lg-chip lg-switch__time">{step.time}</span>
+          <h3 class="lg-h3">{noOrphans(step.title)}</h3>
+          <p>{noOrphans(step.description)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Sheet>
+
+<style>
+  .lg-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lg-switch__head {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .lg-switch__head .lg-h2 {
+    max-width: 15ch;
+  }
+
+  .lg-switch__steps {
+    position: relative;
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Telefon: odcinki linii łączą znaczniki i kończą się na ostatnim, zamiast biec przez jego opis. */
+  .lg-switch__line {
+    display: none;
+    position: absolute;
+    background: var(--lg-bordo);
+  }
+
+  .lg-switch__steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 0.375rem;
+    top: 1rem;
+    bottom: -2.75rem;
+    width: 1.5px;
+    background: var(--lg-bordo);
+  }
+
+  .lg-switch__steps li {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding-left: 2.25rem;
+  }
+
+  /* Phone marker: a small filled square on the line, like a ticked box in a register. */
+  .lg-switch__steps li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+    background: var(--lg-bordo);
+  }
+
+  .lg-switch__time {
+    background: var(--lg-bordo);
+    color: var(--lg-sheet);
+    font-weight: 600;
+  }
+
+  .lg-switch__steps p {
+    margin: 0;
+    color: var(--lg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 48rem) {
+    .lg-switch__head {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg-switch__steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    /* Desktop: linia biegnie poziomo przez etykiety czasu, od pierwszej do ostatniej kolumny. */
+    .lg-switch__line {
+      display: block;
+      top: 0.875rem;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: 1.5px;
+    }
+
+    .lg-switch__steps li {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0.75rem;
+      padding: 3.25rem 0 0;
+    }
+
+    .lg-switch__steps li::before,
+    .lg-switch__steps li:not(:last-child)::after {
+      display: none;
+    }
+
+    .lg-switch__time {
+      position: absolute;
+      top: 0;
+      left: 0;
+      box-shadow: 0 0 0 0.375rem var(--lg-sheet);
+    }
+  }
+</style>

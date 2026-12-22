@@ -1,0 +1,22 @@
+{
+  "title": "Jak wygląda miesiąc z nami",
+  "description": "Cztery kroki, jeden kontakt i ten sam harmonogram każdego miesiąca.",
+  "steps": [
+    {
+      "title": "Dokumenty wpływają",
+      "description": "Faktury, paragony i dane z banku trafiają do nas do 3. dnia miesiąca."
+    },
+    {
+      "title": "Księgowanie i kontrola",
+      "description": "Księgujemy dokumenty do 10. dnia i zgłaszamy wszystko, co wymaga Twojej decyzji."
+    },
+    {
+      "title": "Zeznania i płatności",
+      "description": "Składamy deklaracje i opłacamy ZUS oraz podatki do 20. i 25. dnia."
+    },
+    {
+      "title": "Raport miesięczny",
+      "description": "Do 5. dnia następnego miesiąca dostajesz raport z kosztami, przychodami i kolejnymi terminami."
+    }
+  ]
+}
